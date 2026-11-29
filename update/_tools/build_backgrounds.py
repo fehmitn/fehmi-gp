@@ -46,6 +46,28 @@ CHAPTERS = [
 POSITIONS = ["center 50%", "left 45%", "right 55%", "center 35%", "center 65%"]
 OVERLAYS = [(.86, .91), (.87, .92), (.88, .93), (.86, .92)]
 
+# Fonds sur mesure generes par slide (Chapitre 2)
+CUSTOM_SLIDE_BG = {
+    31: ("bg_ch2_s31.jpg", "center 50%", .42, .58),
+    32: ("bg_ch2_s32.jpg", "center 50%", .56, .70),
+    33: ("bg_ch2_s33.jpg", "center 50%", .56, .70),
+    # PIC (Plan Industriel et Commercial)
+    34: ("bg_ch2_pic.jpg", "center 50%", .56, .70),
+    35: ("bg_ch2_pic.jpg", "right 45%", .58, .72),
+    # PDP (Plan Directeur de Production)
+    36: ("bg_ch2_pdp.jpg", "center 50%", .56, .70),
+    37: ("bg_ch2_pdp.jpg", "left 45%", .58, .72),
+    56: ("bg_ch2_pdp.jpg", "center 40%", .56, .70),
+    57: ("bg_ch2_pdp.jpg", "right 55%", .58, .72),
+    # Calcul des Besoins / MRP & Nomenclatures
+    38: ("bg_ch2_mrp.jpg", "center 50%", .58, .72),
+    39: ("bg_ch2_mrp.jpg", "left 45%", .60, .74),
+    40: ("bg_ch2_mrp.jpg", "right 55%", .58, .72),
+    58: ("bg_ch2_mrp.jpg", "center 45%", .58, .72),
+    59: ("bg_ch2_mrp.jpg", "left 50%", .62, .76),
+    60: ("bg_ch2_mrp.jpg", "right 45%", .60, .74),
+}
+
 # Intercalaires de chapitre (et slide 11 restée en rouge par erreur) : plus de
 # degrade rouge uni, un vrai fond photo avec voile sombre. flex-direction:column
 # est conserve car il porte la mise en page de ces slides.
@@ -69,9 +91,12 @@ def build_css():
         out.append("")
         out.append("/* " + name + " */")
         for i, n in enumerate(nums):
-            img = images[(i // 2) % len(images)]
-            pos = POSITIONS[(i // 3) % len(POSITIONS)]
-            a, b = OVERLAYS[i % len(OVERLAYS)]
+            if n in CUSTOM_SLIDE_BG:
+                img, pos, a, b = CUSTOM_SLIDE_BG[n]
+            else:
+                img = images[(i // 2) % len(images)]
+                pos = POSITIONS[(i // 3) % len(POSITIONS)]
+                a, b = OVERLAYS[i % len(OVERLAYS)]
             out.append(
                 ".slide%d { background: linear-gradient(rgba(11,18,37,%.2f), rgba(11,18,37,%.2f)), "
                 "url('assets/%s') %s/cover no-repeat; }" % (n, a, b, img, pos)
@@ -79,6 +104,8 @@ def build_css():
     out.append("")
     out.append("/* Intercalaires de chapitre : fond photo a la place du rouge uni */")
     for n, img, pos, a, b in SEPARATORS:
+        if n in CUSTOM_SLIDE_BG:
+            img, pos, a, b = CUSTOM_SLIDE_BG[n]
         pad = "13vh" if n == 11 else "28vh"
         out.append(
             ".slide%d { flex-direction:column; justify-content:flex-start; padding-top:%s; "
@@ -119,6 +146,9 @@ def main():
             if not os.path.exists(os.path.join(r"C:\ppt\assets", img)):
                 missing.add(img)
     for _, img, _, _, _ in SEPARATORS:
+        if not os.path.exists(os.path.join(r"C:\ppt\assets", img)):
+            missing.add(img)
+    for img, _, _, _ in CUSTOM_SLIDE_BG.values():
         if not os.path.exists(os.path.join(r"C:\ppt\assets", img)):
             missing.add(img)
     if missing:
