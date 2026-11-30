@@ -12,7 +12,7 @@ l'OCR des images).
 | Fichier / dossier | Rôle |
 |---|---|
 | `index.html` | Le diaporama complet (~400 Ko, aucune dépendance : CSS, JS et images locales) |
-| `assets/` | 42 PNG (`assets_image15–24.png`, `assets_ss_*.png`) + 31 fonds `bg_*.jpg` (~21 Mo) |
+| `assets/` | 42 PNG (`assets_image15–24.png`, `assets_ss_*.png`) + 31 fonds `bg_*.jpg` + 32 fonds générés `generated/bg_ch2/ch3_sNN.jpg` (~42 Mo) |
 | `gp.pptx` | Source PowerPoint d'origine (30 slides) |
 | `slidsahre-file.pptx` | Source des 180 slides supplémentaires (non suivi par git) |
 | `update/` | Notes de session, scripts de génération/contrôle (voir `update/PROGRESSION.md`) |
@@ -65,8 +65,11 @@ texte blanc/orange reste lisible.
 | Chapitre | Slides | Fond |
 |---|---|---|
 | Ch2 — Planification | 31–40, 56–60 | **fonds sur mesure générés par IA** (`bg_ch2_*.jpg`) : atelier + Gantt / nomenclature |
-| Ch2 — Planification | 41–55, 61–70 | `bg_planning_online*.jpg` (salles de contrôle, NASA) |
-| Ch3 — ERP / GPAO | 72–101 | `bg_erp_online*.jpg` (data centers) |
+| Ch2 — Planification | 41–52 | **fonds générés par l'utilisateur (Gemini)** : `assets/generated/bg_ch2_s41…s52.jpg` |
+| Ch2 — Planification | 53–55, 61–68 | **fonds générés par l'utilisateur** : `generated/bg_ch2_s53…s68.jpg` |
+| Ch2 — Planification | 69–70 | quiz (fond du chapitre) |
+| Ch3 — Données & GPAO | 71–79 | **fonds générés par l'utilisateur** : `generated/bg_ch3_s71…s79.jpg` |
+| Ch3 — ERP / GPAO | 80–101 | `bg_erp_online*.jpg` (data centers) |
 | Ch3 — Stocks | 103–141 | `bg_stock_online*.jpg` (entrepôts, palettes) |
 | Ch4 — Prévisions | 143–160 | `bg_forecast_online*.jpg` (Bourse, NYSE) |
 | Ch5 — Kanban | 162–175 | `bg_kanban_online*.jpg` (murs de post-its) |

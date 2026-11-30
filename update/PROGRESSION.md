@@ -2,6 +2,63 @@
 
 **Mis à jour :** 2026-11-30
 
+## ✅ Terminé — 2ᵉ lot de fonds générés (20 images) + publication
+
+20 nouvelles images reçues dans `assets/generated/` (fichiers `.jpg.jpe`
+renommés `.jpg`, 1376×768, 576–741 Ko) et associées aux slides
+**53, 54, 55, 61–68, 71–79** via `CUSTOM_SLIDE_BG`
+(`generated/bg_ch2_s*.jpg` et `generated/bg_ch3_s*.jpg`).
+
+- Voile réglé selon la luminosité moyenne de chaque image : `0,46 → 0,78`
+  (le plus léger sur l'intercalaire 71, déjà très sombre).
+- `build_backgrounds.py` : **32 entrées `generated/`** au total (12 + 20) ;
+  script relancé deux fois → hash `index.html` identique (idempotent),
+  0 image manquante.
+- Vérification : rendu Chrome 1600×900 des 20 slides + planche-contact
+  `_check/render/contact_53_79.png` — fond visible, cartes lisibles.
+- `generation.md` : 32 blocs prompts, checklist entièrement ✅.
+- `README.md` / `assets/generated/README.md` mis à jour (41–79, ~42 Mo).
+- **Publication demandée et faite** : commit + push sur `main`.
+
+## ✅ Terminé — Fonds générés par l'utilisateur (slides 41–52) + `generation.md`
+
+Les 12 fonds du bloc « plan de charge / ordonnancement / MRP » ont été générés
+par l'utilisateur avec **Gemini** et sont associés au diaporama :
+
+| Slide(s) | Fichier | Voile |
+|---|---|---|
+| 41 (plan de charge, atelier + histogrammes) | `generated/bg_ch2_s41.jpg` | 0,58 → 0,70 |
+| 42 (flux entrées/calcul/sorties) | `generated/bg_ch2_s42.jpg` | 0,60 → 0,72 |
+| 43 (grand écran charge/capacité) | `generated/bg_ch2_s43.jpg` | 0,62 → 0,74 |
+| 44 (atelier symétrique, jauges) | `generated/bg_ch2_s44.jpg` | 0,56 → 0,70 |
+| 45 (poste d'ordonnancement) | `generated/bg_ch2_s45.jpg` | 0,58 → 0,72 |
+| 46 (flux orange entre machines) | `generated/bg_ch2_s46.jpg` | 0,58 → 0,72 |
+| 47 (atelier saturé) | `generated/bg_ch2_s47.jpg` | 0,62 → 0,74 |
+| 48 (Gantt projeté) | `generated/bg_ch2_s48.jpg` | 0,62 → 0,74 |
+| 49 (bureau de lancement) | `generated/bg_ch2_s49.jpg` | 0,64 → 0,76 |
+| 50 (intercalaire MRP/MRP2) | `generated/bg_ch2_s50.jpg` | 0,48 → 0,62 |
+| 51 (structure MRP holographique) | `generated/bg_ch2_s51.jpg` | 0,60 → 0,72 |
+| 52 (entrepôt surchargé) | `generated/bg_ch2_s52.jpg` | 0,60 → 0,72 |
+
+- Fichiers livrés en `.jpe` renommés en `.jpg` (même format) ; 1376×768, 600–750 Ko.
+- `CUSTOM_SLIDE_BG` accepte désormais un sous-dossier (`"generated/…"`) ; le
+  contrôle d'existence du script suit.
+- **Bouton « Prompt fond » retiré** avec `remove_gen_button.py` (−11 Ko,
+  224 sections et transitions intactes, 0 référence restante).
+- À la place, **`assets/generated/generation.md`** : prompts + noms de fichiers
+  pour les 12 slides faites **et les 20 prochaines** (53, 54, 55, 61 → 68,
+  71 → 79 : 56–60 déjà faites, 69–70 = quiz). Aucun code HTML à modifier pour
+  ajouter des prompts — fichier texte à côté du navigateur.
+- Rendu vérifié (Chrome 1600×900) sur les 12 slides : fond visible, texte des
+  cartes lisible (voile plus fort sur les images claires : 43, 48, 49).
+- **Non poussé sur GitHub** (demande de l'utilisateur).
+
+### Phase 2 (faite)
+
+1. ~~Récupérer les 12 images~~ → reçues et renommées.
+2. ~~Ajouter 41–52 à `CUSTOM_SLIDE_BG`~~ → fait, script relancé.
+3. ~~Contrôler le rendu~~ → fait, bouton retiré.
+
 ## ✅ Terminé — Fonds photo IA du chapitre 2 (slides 31–40 et 56–60)
 
 Les slides de la planification qui portaient encore les fonds génériques NASA
