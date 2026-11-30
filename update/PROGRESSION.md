@@ -33,7 +33,7 @@ surimpression Gantt / calendrier / nomenclature.
 
 ## ✅ Terminé — Gamification : 2 quiz par chapitre (2 à 7)
 
-Au total **14 slides de quiz / 84 questions** : slides 29–30 (chapitre 1,
+Au total **16 slides de quiz / 96 questions** : slides 29–30 (chapitre 1,
 préexistantes), 69–70 (chapitre 2), 100–101 (ERP/GPAO), 140–141 (stocks),
 159–160 (prévisions), 174–175 (kanban), 189–190 (JAT/lean), 223–224 (logistique).
 Même modèle interactif partout : carte à retourner, 4 réponses, ✅/❌ puis

@@ -1,20 +1,48 @@
 # 🏭 Présentation — Gestion de Production
 
-Diaporama animé (HTML/CSS/JS, fichier unique) généré à partir de `gp.pptx`.
+Diaporama animé (HTML/CSS/JS, **un seul fichier**) : **224 slides**, 7 chapitres,
+16 slides de quiz interactifs (96 questions). Construit à partir de `gp.pptx`
+(30 slides) et de `slidsahre-file.pptx` (180 slides reconstruites à partir de
+l'OCR des images).
 
 🌐 **Voir la présentation en ligne : https://fehmitn.github.io/fehmi-gp/**
 
-## Contenu
+## Contenu du dépôt
 
-| Fichier | Rôle |
+| Fichier / dossier | Rôle |
 |---|---|
-| `index.html` | Diaporama animé (30 slides, quiz interactifs slides 29–30) |
-| `gp.pptx` | Source PowerPoint |
-| `assets/` | Images du diaporama (`assets_image15–24.png`) + fonds photo `bg_*.jpg` |
+| `index.html` | Le diaporama complet (~400 Ko, aucune dépendance : CSS, JS et images locales) |
+| `assets/` | 42 PNG (`assets_image15–24.png`, `assets_ss_*.png`) + 31 fonds `bg_*.jpg` (~21 Mo) |
+| `gp.pptx` | Source PowerPoint d'origine (30 slides) |
+| `slidsahre-file.pptx` | Source des 180 slides supplémentaires (non suivi par git) |
+| `update/` | Notes de session, scripts de génération/contrôle (voir `update/PROGRESSION.md`) |
+| `INSTRUCTIONS-UPDATE.md` | Procédure de mise à jour depuis `gp.pptx` |
+| `.v7/.v8/.v9.html` | Anciennes versions publiées (archive) |
+| `_check/`, `tessdata/` | Extractions temporaires et pack OCR (gitignorés) |
 
-## 🖼️ Fonds photo des slides
+## 📚 Structure des 224 slides
 
-Chaque slide a un fond photo (usine moderne, entrepôt, logistique, robots) avec un voile sombre pour garder le texte lisible. Choisis selon le thème de la slide :
+| Slides | Contenu | Quiz |
+|---|---|---|
+| 1–2 | Couverture, plan du cours | — |
+| 3–30 | **Chapitre 1** — Fonction production dans l'entreprise | 29–30 |
+| 31–70 | **Chapitre 2** — Planification (PIC, PDP, calcul des besoins, MRP/MRP2, ordonnancement) | 69–70 |
+| 71–101 | **Chapitre 3** — Données techniques & GPAO / ERP | 100–101 |
+| 102–141 | **Chapitre 3** — Gestion des stocks (Wilson, rabais, stocks de sécurité, FIFO/LIFO) | 140–141 |
+| 142–160 | **Chapitre 4** — Prévisions (moyenne mobile, lissage, tendance, saisonnalité) | 159–160 |
+| 161–175 | **Chapitre 5** — Kanban | 174–175 |
+| 176–190 | **Chapitre 6** — Juste à Temps (SMED, maintenance, fournisseurs) | 189–190 |
+| 191–224 | **Chapitre 7** — Logistique & supply chain (entrepôts, DRP, transports) | 223–224 |
+
+Les numéros de chapitre (3, 31, 71, 102, 142, 161, 176, 191) sont des
+**intercalaires** : grand titre, picto animé, fond photo du chapitre.
+
+## 🖼️ Fonds photo
+
+Chaque slide a un fond photo sombre avec un voile dégradé bleu nuit, pour que le
+texte blanc/orange reste lisible.
+
+### Slides d'origine (1–30)
 
 | Slides | Fond |
 |---|---|
@@ -32,83 +60,90 @@ Chaque slide a un fond photo (usine moderne, entrepôt, logistique, robots) avec
 | 14, 15, 22 | Chargement conteneur au chariot élévateur |
 | 16, 17 | Robots de palettisation KUKA |
 
-Sources et licences (CC0 / CC BY / CC BY-SA, Wikimedia Commons) : `assets/IMAGES_CREDITS.md`
-⚠️ **Licences CC BY / CC BY-SA obligent le crédit des auteurs** : ne pas supprimer `assets/IMAGES_CREDITS.md`.
+### Slides slideshare (31–224)
 
-## 🔄 Session du 09/11/2026 — travail fait sur le PC secondaire
+| Chapitre | Slides | Fond |
+|---|---|---|
+| Ch2 — Planification | 31–40, 56–60 | **fonds sur mesure générés par IA** (`bg_ch2_*.jpg`) : atelier + Gantt / nomenclature |
+| Ch2 — Planification | 41–55, 61–70 | `bg_planning_online*.jpg` (salles de contrôle, NASA) |
+| Ch3 — ERP / GPAO | 72–101 | `bg_erp_online*.jpg` (data centers) |
+| Ch3 — Stocks | 103–141 | `bg_stock_online*.jpg` (entrepôts, palettes) |
+| Ch4 — Prévisions | 143–160 | `bg_forecast_online*.jpg` (Bourse, NYSE) |
+| Ch5 — Kanban | 162–175 | `bg_kanban_online*.jpg` (murs de post-its) |
+| Ch6 — JAT / lean | 177–190 | `bg_lean_online*.jpg` (lignes de robots) |
+| Ch7 — Logistique | 192–224 | photos d'origine (port, conteneurs, quais, entrepôt) |
 
-Travail réalisé sur un **PC secondaire** (sans accès GitHub). Le dossier est copié dans un dossier **`UPDATE`** sur le **PC principal**, puis synchronisé et poussé vers GitHub depuis le dossier principal.
+- Les fonds `_online` alternent 2 variantes par chapitre, avec cadrage cyclé et
+  voile modulé (0,86 → 0,93) pour varier sans nuire à la lecture.
+- Les fonds `bg_ch2_*` sont plus lumineux : voile allégé (0,42 → 0,76).
+- Le bloc CSS `/* ===== FONDS PHOTO PAR CHAPITRE ===== */` est **généré** par
+  `update/_tools/build_backgrounds.py` (idempotent) : ne pas l'éditer à la main,
+  modifier plutôt le script.
 
-### ✅ Ce qui a été fait
+⚠️ **Licences** : les photos Wikimedia sont CC0 / CC BY / CC BY-SA — les licences
+CC BY et CC BY-SA **obligent à créditer les auteurs**. Ne pas supprimer
+`assets/IMAGES_CREDITS.md` ni `assets/BACKGROUNDS-CREDITS.md`. Les 6 fonds
+`bg_ch2_*.jpg` sont générés par IA (aucune attribution requise).
 
-1. **Fonds photo ajoutés aux 30 slides** de `index.html` :
-   - 13 photos libres de droits (usines modernes, robots, entrepôts, logistique) téléchargées depuis Wikimedia Commons, choisies et vérifiées une par une selon le thème de chaque slide
-   - ajout d'un bloc CSS « FONDS PHOTO » en fin de `<style>` (lignes 632–659) : chaque classe `.slideN` reçoit `background: voile sombre + photo center/cover no-repeat`
-   - voile dégradé bleu nuit opacity .72–.93 → le texte blanc/orange reste parfaitement lisible
-   - les dégradés d'origine restent en secours : ce bloc surcharge les règles précédentes (cascading CSS)
-   - effets existants **inchangés** : transitions entre slides, animations `.anim` en cascade, particules flottantes, quiz
-   - ajout d'une lueur dorée subtile derrière le contenu des slides 1 et 18 (`.slide1::after`, `.slide18::after`, avec `isolation:isolate` + `z-index:-1` pour que le texte passe dessus)
-2. **Nouveaux fichiers dans `assets/` :**
-   - `bg_assembly_hero.jpg`, `bg_assembly_2.jpg`, `bg_assembly_busy.jpg`, `bg_robots_yellow.jpg`, `bg_palletizing.jpg`, `bg_cnc_facility.jpg`, `bg_factory_dusk.jpg`, `bg_warehouse_rack.jpg`, `bg_warehouse_dark.jpg`, `bg_container_load.jpg`, `bg_port_dusk.jpg`, `bg_port_day.jpg`, `bg_night_dock.jpg` — 13 fonds, ~9,4 Mo au total, largeur 1600 px
-   - `IMAGES_CREDITS.md` — crédits/licences/auteurs (obligatoire pour CC BY / CC BY-SA)
-3. **`README.md`** mis à jour (cette section + tableau des fonds photo).
-   - `bg_assembly_korea.jpg` (photo Hyundai, sombre/dépassée) a été téléchargé puis **supprimé**, remplacé par `bg_assembly_2.jpg` (Opel/GM Gliwice) pour les slides 11 et 19 — le CSS ne référence aucun fichier orphelin.
+## 🎮 Utilisation
 
-### 📦 À faire sur le PC principal
+| Action | Commande |
+|---|---|
+| Slide suivante / précédente | `→` `Espace` `PgDn` / `←` `PgUp`, clic, swipe |
+| Plein écran | `F` ou bouton `⛶` |
+| Aller à une slide | `G` puis le numéro et `Entrée` (ou champ en bas à gauche) |
+| Table des matières | `T` ou bouton `☰` — 8 entrées, clic = saut au chapitre (`Échap` ferme) |
+| Quiz | cliquer une carte, choisir une réponse ✅/❌, la définition s'affiche ; `↩︎ retour` |
 
-1. Copier tout le dossier dans un dossier **`UPDATE`** sur le PC principal (le dépôt principal reste en place), puis suivre le workflow décrit dans la section [🔄 Workflow de synchronisation via le dossier UPDATE](#-workflow-de-synchronisation-via-le-dossier-update-pc-principal)
-2. Vérifier : `index.html` + `assets/` contient bien les 13 `bg_*.jpg` + `IMAGES_CREDITS.md` (en plus des 10 `assets_image*.png` d'origine → 23 images au total)
-3. Pousser sur GitHub :
+Le compteur et les points de progression sont générés automatiquement à partir
+des `<section class="slide">` : ajouter une slide met tout à jour.
 
-```powershell
-git add .
-git commit -m "Ajout fonds photo usine/entrepôt sur les 30 slides + crédits Wikimedia"
-git push
-```
+## 🎯 Quiz interactifs
 
-4. GitHub Pages se met à jour automatiquement → vérifier https://fehmitn.github.io/fehmi-gp/ après quelques minutes
+**16 slides, 96 questions** (6 par slide) : cartes à retourner, 4 réponses,
+verdict ✅/❌ puis définition. Une slide de quiz clôt chaque chapitre
+(29–30, 69–70, 100–101, 140–141, 159–160, 174–175, 189–190, 223–224), la
+classe `.quiz-compact` réduisant les polices au verso pour les définitions
+longues.
 
-## 🔄 Workflow de synchronisation via le dossier UPDATE (PC principal)
+## 🔄 Workflow : travail sur un autre PC (dossier UPDATE)
 
-Comment pousser sur GitHub le travail fait sur un autre PC :
-
-1. **Copier le dossier courant** (complet : `index.html`, `gp.pptx`, `assets/`, `README.md`…) dans un dossier **`UPDATE`** sur le PC principal, par exemple `C:\sst\UPDATE\fehmi-gp`.
-   Le **dossier principal** du dépôt (ex. `C:\sst\fehmi-gp-main`) reste tel quel.
-2. **Ouvrir l'agent dans le dossier principal** (sur le PC principal), puis lui donner ce prompt (copier/coller) :
+1. Copier le dossier complet dans un dossier **`UPDATE`** sur le PC principal
+   (ex. `C:\sst\UPDATE\fehmi-gp`) — le dépôt principal reste intact.
+2. Ouvrir l'agent dans le dépôt principal et écrire :
 
    ```text
    J'AI FAIT DES MISES À JOUR DANS LE DOSSIER UPDATE. SYNCHRONISE LE DOSSIER PRINCIPAL AVEC LE DOSSIER UPDATE ET FAIS UN PUSH COMMIT SUR GITHUB.
    ```
 
-3. L'agent doit alors :
-   - comparer le dossier principal avec le dossier `UPDATE` (fichiers modifiés, nouveaux, supprimés),
-   - copier les changements de `UPDATE` vers le dossier principal,
-   - vérifier le résultat (fichiers présents, liens, images),
-   - pousser sur GitHub :
+3. L'agent compare les deux dossiers, copie les changements (modifiés,
+   nouveaux, supprimés), vérifie (images, liens, rendu) puis publie :
 
-     ```powershell
-     git add .
-     git commit -m "Synchronisation depuis le dossier UPDATE"
-     git push
-     ```
+   ```powershell
+   git add .
+   git commit -m "Synchronisation depuis le dossier UPDATE"
+   git push
+   ```
 
-4. GitHub Pages se met à jour automatiquement → vérifier https://fehmitn.github.io/fehmi-gp/ après quelques minutes.
-
-> 💡 Adapter le chemin du dossier `UPDATE` dans le prompt si besoin, par exemple :
-> « J'ai fait des mises à jour dans `C:\sst\UPDATE\fehmi-gp`. Synchronise le dossier principal `C:\sst\fehmi-gp-main` avec ce dossier UPDATE et fais un push commit sur GitHub. »
-
-## 🎮 Utilisation
-
-- Naviguer : flèches `←` `→`, `Espace`, `PgUp`/`PgDn`, swipe tactile
-- Plein écran : touche `F` ou bouton `⛶`
-- Quiz (slides 29 & 30) : cliquer sur une carte, choisir une réponse ✅/❌, la définition s'affiche ; bouton `↩︎ retour`
+4. GitHub Pages se met à jour tout seul (1–2 min) →
+   https://fehmitn.github.io/fehmi-gp/
 
 ## 🔄 Mise à jour depuis le PowerPoint
 
-Modifier `gp.pptx`, puis mettre à jour `index.html` (slides, images) et push :
+Modifier `gp.pptx`, puis :
 
 ```powershell
 git add .
 git commit -m "update depuis gp.pptx"
 git push
 ```
+
+Procédure détaillée : `INSTRUCTIONS-UPDATE.md`.
+
+## 📝 Notes de suivi
+
+- `update/PROGRESSION.md` — état complet du chantier (tranches 1–6, quiz, fonds,
+  table des matières, points d'attention)
+- `update/SESSION-2026-11-29.md` — fonds IA du chapitre 2
+- `update/SESSION-2026-11-24.md`, `update/SESSION-2026-11-23.md` — sessions
+  précédentes (quiz, fonds par chapitre, outils)
