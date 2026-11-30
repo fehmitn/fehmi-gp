@@ -1,6 +1,35 @@
 # 📍 État du chantier — Ajout des 180 slides slideshare
 
-**Mis à jour :** 2026-11-25
+**Mis à jour :** 2026-11-30
+
+## ✅ Terminé — Fonds photo IA du chapitre 2 (slides 31–40 et 56–60)
+
+Les slides de la planification qui portaient encore les fonds génériques NASA
+(`bg_planning_online*.jpg`) ont reçu des **fonds sur mesure générés par IA**,
+dans le même style bleu nuit que le reste du design system : usine sombre +
+surimpression Gantt / calendrier / nomenclature.
+
+| Slide(s) | Image | Sujet |
+|---|---|---|
+| 31 | `bg_ch2_s31.jpg` | intercalaire — atelier + Gantt lumineux |
+| 32, 33 | `bg_ch2_s32.jpg`, `bg_ch2_s33.jpg` | planifier / 6 niveaux de planification |
+| 34, 35 | `bg_ch2_pic.jpg` | PIC — salle de pilotage vitrée sur l'atelier |
+| 36, 37, 56, 57 | `bg_ch2_pdp.jpg` | PDP — courbes de charge sur écran d'atelier |
+| 38, 39, 40, 58, 59, 60 | `bg_ch2_mrp.jpg` | Calcul des besoins / MRP — nomenclature et pièces |
+
+- **Voile allégé** : les images étant déjà sombres, le dégradé passe de
+  `0,86–0,93` à `0,42–0,76` (0,42/0,58 pour l'intercalaire 31) — la photo reste
+  visible sans gêner le texte (vérifié au rendu).
+- Le reste du chapitre (41–55, 61–70) garde les fonds `bg_planning_online*`.
+- `update/_tools/build_backgrounds.py` : nouveau dictionnaire `CUSTOM_SLIDE_BG`
+  (slide → image, cadrage, voile), consulté par la boucle des chapitres **et**
+  par celle des intercalaires ; le script vérifie aussi que ces 6 fichiers
+  existent dans `assets/`.
+- **Idempotence vérifiée** : relancer le script ne produit aucun diff sur
+  `index.html` (186 slides + 9 intercalaires, 0 image manquante).
+- **Rendu vérifié** (Chrome headless, 1600×900) : slides 31, 32, 34, 36, 38,
+  40, 56, 58, 60 — texte lisible sur les 6 nouvelles images.
+- **Publié** : commit `bdd1f34`, poussé sur `main` ; GitHub Pages à jour.
 
 ## ✅ Terminé — Gamification : 2 quiz par chapitre (2 à 7)
 
@@ -73,7 +102,7 @@ alignée comme les autres slides de contenu.
 
 | Chapitre | Slides | Images |
 |---|---|---|
-| Ch2 — Planification | 32–49, 51–70 | `bg_planning_online.jpg` / `_b` (salles de contrôle, NASA) |
+| Ch2 — Planification | 32–49, 51–70 | `bg_planning_online.jpg` / `_b` (salles de contrôle, NASA) — **sauf 32–40 et 56–60**, fonds IA `bg_ch2_*` (voir plus haut) |
 | Ch3 — ERP / GPAO | 72–101 | `bg_erp_online.jpg` / `_b` (data centers) |
 | Ch3 — Stocks | 103–141 | `bg_stock_online.jpg` / `_b` (entrepôts, palettes) |
 | Ch4 — Prévisions | 143–160 | `bg_forecast_online.jpg` / `_b` (Bourse, NYSE) |
@@ -100,9 +129,11 @@ place du rouge uni, avec le picto du chapitre agrandi en bas à droite.
   154, 165, 167, 178, 180, 206, 224 + contrôle que 1, 20 et les intercalaires
   31 / 142 / 161 / 176 / 191 sont inchangés.
 
-> Génération d'images par IA (MiniMax H3, Grok Imagine) **indisponible** :
-> « Insufficient balance » sur le compte OpenCode Models. Toutes les images
-> sont donc des photos libres téléchargées (suffixe `_online`).
+> Génération d'images par IA (MiniMax H3, Grok Imagine) **indisponible** entre le
+> 23 et le 28/11 : « Insufficient balance » sur le compte OpenCode Models. Tous
+> les fonds de chapitre sont donc des photos libres téléchargées (suffixe
+> `_online`). **Depuis le 29/11 la génération refonctionne** : les 6 fonds
+> `bg_ch2_*.jpg` du chapitre 2 ont été produits par IA (voir la section en tête).
 
 ## ✅ Terminé — Alignement vertical des titres
 
@@ -379,10 +410,12 @@ Fonds rouges d'intercalaires corrigés (S31, S50, S69). Rien n'a été publié s
 
 ### Pour continuer plus tard (agent OpenCode) — publication des slides 131–210
 
-**Reprise au point : TOUT EST INTÉGRÉ** — les 180 slides slideshare sont dans
-`index.html` (30 d'origine + 180 = **210 slides**, compteur 210). Derniers commits
-locaux : `b8f6de8` (tranche 5, slides 131–170), `a9f5ea6` (tranche 6, slides 171–210).
-**Aucun push n'a été fait** : la publication GitHub est en attente de demande explicite.
+**Reprise au point : TOUT EST INTÉGRÉ ET PUBLIÉ** — les 180 slides slideshare
+sont dans `index.html` (30 d'origine + 180 + 14 de quiz = **224 slides**,
+compteur 224). Derniers commits : `bdd1f34` (fonds IA chapitre 2), `b0e2730`
+(quiz 3–7), `c975e75` (quiz chapitre 2), `b729799` (table des matières),
+`2c8ab8d` (intercalaires en fond photo), `c55e623` (fonds par chapitre) —
+tous poussés sur `main`, GitHub Pages à jour.
 
 Dernier correctif (tranche 6) : slide 196 — le crop `assets_ss_image166.png` est un
 crop PIL direct (8 %, 23 %, 100 %, 99 % de la source), car le bbox automatique de
@@ -391,9 +424,9 @@ crop PIL direct (8 %, 23 %, 100 %, 99 % de la source), car le bbox automatique d
 1. OCR **terminé** pour tout le pptx (`update/_ocr_state.json` : 180/180).
 2. Intégration **terminée** : sources 1–180 → slides 31–210.
 3. Vérification **visuelle terminée** pour les 180 slides (`shot_slides.py` → `_check/render/`).
-4. Publier sur GitHub **quand l'utilisateur le demande** : suivre la procédure de
-   `INSTRUCTIONS-UPDATE.md` (renommage de l'ancienne version en `.vNN.html` avant
-   remplacement). Ne pas pousser sans demande explicite.
+4. Publication **faite** (dernier push `bdd1f34`). Pour une prochaine mise à jour :
+   suivre `INSTRUCTIONS-UPDATE.md` (renommage de l'ancienne version en `.vNN.html`
+   avant remplacement), et ne pousser qu'après demande explicite.
 
 ## ⚠️ Points d'attention
 

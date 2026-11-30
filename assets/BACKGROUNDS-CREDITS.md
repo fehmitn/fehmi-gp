@@ -3,6 +3,10 @@
 Photos issues de Wikimedia Commons, recadrées en 1920×1080, légèrement
 floutées et assombries pour servir de fond de diapositive.
 
+> Les fonds `bg_ch2_*.jpg` (slides 31–40 et 56–60) ne viennent pas de Commons :
+> ils ont été **générés par IA** (images originales, aucune attribution tierce
+> requise). Voir `update/SESSION-2026-11-29.md`.
+
 | Fichier | Titre | Auteur | Licence | Source |
 |---|---|---|---|---|
 | `bg_erp_online.jpg` | File:BalticServers data center.jpg | BalticServers.com | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg) |
