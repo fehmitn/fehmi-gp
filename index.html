@@ -13,6 +13,11 @@
   --accent2:#e74c3c;
   --light:#ecf0f1;
   --dark:#1e2d50;
+  /* Multiplicateur de taille du texte (piloté par le zoom navigateur + boutons A− / A+) */
+  --ts:1;
+  /* Les grands titres/pictos grossissent moins vite que le texte courant,
+     pour éviter qu'un titre ne prenne deux lignes et ne mange la slide. */
+  --tsh:calc(1 + (var(--ts) - 1) * 0.35);
 }
 html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans-serif; background:#0b1225; }
 
@@ -84,7 +89,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide1 .bgimg { filter:brightness(.55) saturate(1.1); }
 .slide1 .content { position:relative; z-index:2; text-align:center; width:100%; }
 .slide1 h1 {
-  font-size:5.5vw; font-weight:900; color:#fff;
+  font-size:calc(5.5vw * var(--tsh)); font-weight:900; color:#fff;
   letter-spacing:4px; text-transform:uppercase;
   text-shadow:0 4px 30px rgba(0,0,0,.6);
 }
@@ -93,13 +98,13 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
 }
 .slide1 .subtitle {
-  margin-top:1.5%; font-size:2vw; font-weight:300; color:#ecf0f1; letter-spacing:6px;
+  margin-top:1.5%; font-size:calc(2vw * var(--ts)); font-weight:300; color:#ecf0f1; letter-spacing:6px;
   text-transform:uppercase;
 }
 .slide1 .author {
   margin-top:4%; display:inline-block; padding:.8% 2.5%;
   background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3);
-  border-radius:60px; color:#fff; font-size:1.3vw; font-weight:600; letter-spacing:2px;
+  border-radius:60px; color:#fff; font-size:calc(1.3vw * var(--ts)); font-weight:600; letter-spacing:2px;
   backdrop-filter:blur(10px);
 }
 .slide1 .line {
@@ -112,7 +117,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 /* ---------- SLIDE 2 : Plan du cours ---------- */
 .slide2 { background:linear-gradient(135deg,#0f1b3d 0%,#1e2d50 60%,#24356b 100%); flex-direction:column; }
 .slide2 h2, .slide3 h2, .slide6 h2, .slide7 h2, .slide8 h2, .slide9 h2 {
-  font-size:3.2vw; color:#fff; font-weight:700; margin-bottom:.5%; align-self:flex-start;
+  font-size:calc(3.2vw * var(--tsh)); color:#fff; font-weight:700; margin-bottom:.5%; align-self:flex-start;
 }
 .slide2 .ribbon, .slide3 .ribbon, .slide6 .ribbon, .slide7 .ribbon, .slide8 .ribbon, .slide9 .ribbon {
   width:8%; height:5px; background:linear-gradient(90deg,#f39c12,#e74c3c);
@@ -132,18 +137,18 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .plan-item:nth-child(even) { border-left-color:#e74c3c; }
 .plan-item:hover { background:rgba(255,255,255,.14); transform:translateX(12px); box-shadow:0 8px 25px rgba(0,0,0,.35); }
 .plan-num {
-  font-size:2.5vw; font-weight:900; color:#f39c12; min-width:9%;
+  font-size:calc(2.5vw * var(--ts)); font-weight:900; color:#f39c12; min-width:9%;
   text-align:center; line-height:1;
 }
 .plan-item:nth-child(even) .plan-num { color:#e74c3c; }
-.plan-txt { font-size:1.55vw; color:#ecf0f1; font-weight:600; }
+.plan-txt { font-size:calc(1.55vw * var(--ts)); color:#ecf0f1; font-weight:600; }
 
 /* ---------- SLIDE 3 : intercalaire ---------- */
 .slide3 { background:linear-gradient(135deg,#e74c3c 0%,#c0392b 55%,#8e2418 100%); flex-direction:column; }
-.slide3 h2 { font-size:4.5vw; font-weight:900; color:#fff; letter-spacing:2px; margin-bottom:0; align-self:flex-start; }
+.slide3 h2 { font-size:calc(4.5vw * var(--tsh)); font-weight:900; color:#fff; letter-spacing:2px; margin-bottom:0; align-self:flex-start; }
 .slide3 .confetti { position:absolute; z-index:1; opacity:.25; }
 .slide3 .picto {
-  font-size:10vw; position:absolute; right:6%; bottom:5%;
+  font-size:calc(10vw * var(--tsh)); position:absolute; right:6%; bottom:5%;
   animation:floaty 3.5s ease-in-out infinite; opacity:.5;
 }
 @keyframes floaty { 0%,100% { transform:translateY(0);} 50% { transform:translateY(-20px);} }
@@ -153,7 +158,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   background:linear-gradient(120deg,#1e2d50 0%,#2c3e70 100%);
   flex-direction:column;
 }
-.slide4 h2, .slide5 h2 { font-size:3vw; color:#fff; font-weight:700; align-self:flex-start; }
+.slide4 h2, .slide5 h2 { font-size:calc(3vw * var(--tsh)); color:#fff; font-weight:700; align-self:flex-start; }
 .slide4 .ribbon, .slide5 .ribbon {
   width:8%; height:5px; background:linear-gradient(90deg,#f39c12,#e74c3c);
   border-radius:5px; margin:0.5% 0 2.5%; align-self:flex-start;
@@ -169,12 +174,12 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   cursor:pointer;
 }
 .eq-box:hover { transform:translateY(-8px) scale(1.03); box-shadow:0 15px 40px rgba(0,0,0,.45); }
-.eq-box .ico { font-size:3.2vw; margin-bottom:.5%; }
-.eq-box .title-sm { font-size:1.35vw; font-weight:700; color:#fff; letter-spacing:1px; }
-.eq-box p { font-size:1.05vw; color:#e6ebff; font-weight:300; margin-top:.7%; line-height:1.5; }
+.eq-box .ico { font-size:calc(3.2vw * var(--tsh)); margin-bottom:.5%; }
+.eq-box .title-sm { font-size:calc(1.35vw * var(--ts)); font-weight:700; color:#fff; letter-spacing:1px; }
+.eq-box p { font-size:calc(1.05vw * var(--ts)); color:#e6ebff; font-weight:300; margin-top:.7%; line-height:1.5; }
 .eq-prod { background:linear-gradient(135deg,#f39c12,#e67e22); }
 .eq-def { background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.2); }
-.operator { font-size:3.5vw; font-weight:900; color:#f39c12; }
+.operator { font-size:calc(3.5vw * var(--tsh)); font-weight:900; color:#f39c12; }
 .twin {
   display:flex; gap:2.5%; width:100%; height:44%;
 }
@@ -184,14 +189,14 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   transition:all .3s ease;
 }
 .twin-card:hover { background:rgba(255,255,255,.12); transform:translateY(-6px); }
-.twin-card h3 { font-size:1.5vw; color:#f39c12; font-weight:700; display:flex; align-items:center; gap:2.5%; }
+.twin-card h3 { font-size:calc(1.5vw * var(--ts)); color:#f39c12; font-weight:700; display:flex; align-items:center; gap:2.5%; }
 .twin-card ul { margin-top:1.2%; list-style:none; }
 .twin-card li {
-  font-size:1.1vw; color:#e6ebff; font-weight:300; padding:.5% 0 .5% 2%;
+  font-size:calc(1.1vw * var(--ts)); color:#e6ebff; font-weight:300; padding:.5% 0 .5% 2%;
   position:relative;
 }
 .twin-card li::before { content:'▸'; color:#e74c3c; position:absolute; left:0; }
-.twin-card .big-ico { position:absolute; right:-3%; bottom:-8%; font-size:7vw; opacity:.1; }
+.twin-card .big-ico { position:absolute; right:-3%; bottom:-8%; font-size:calc(7vw * var(--tsh)); opacity:.1; }
 
 /* ---------- SLIDE 5 ---------- */
 .slide5 { background:linear-gradient(120deg,#24356b 0%,#1e2d50 100%); flex-direction:column; }
@@ -206,14 +211,14 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   transition:all .3s ease; position:relative; overflow:hidden;
 }
 .flow-box:hover { transform:translateY(-10px); background:rgba(255,255,255,.13); box-shadow:0 18px 45px rgba(0,0,0,.4); }
-.flow-box .f-ico { font-size:2.6vw; margin-bottom:4%; }
-.flow-box h3 { font-size:1.4vw; color:#f39c12; font-weight:700; margin-bottom:1%; }
+.flow-box .f-ico { font-size:calc(2.6vw * var(--ts)); margin-bottom:4%; }
+.flow-box h3 { font-size:calc(1.4vw * var(--ts)); color:#f39c12; font-weight:700; margin-bottom:1%; }
 .flow-box ul { list-style:none; }
-.flow-box li { font-size:1.05vw; color:#e6ebff; font-weight:300; padding:.35% 0 .35% 1.8%; position:relative; line-height:1.45;}
+.flow-box li { font-size:calc(1.05vw * var(--ts)); color:#e6ebff; font-weight:300; padding:.35% 0 .35% 1.8%; position:relative; line-height:1.45;}
 .flow-box li::before { content:'•'; color:#e74c3c; position:absolute; left:0; }
 .flow-arrow {
   display:flex; align-items:center; justify-content:center;
-  font-size:2.2vw; color:#f39c12; font-weight:900; min-width:2.5%;
+  font-size:calc(2.2vw * var(--ts)); color:#f39c12; font-weight:900; min-width:2.5%;
   animation:pulseArrow 2s infinite;
 }
 @keyframes pulseArrow { 0%,100% { transform:scaleX(1); opacity:.8;} 50% { transform:scaleX(1.25); opacity:1; } }
@@ -225,12 +230,12 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .end-chart img { max-width:80%; max-height:80%; border-radius:14px; box-shadow:0 12px 40px rgba(0,0,0,.5); }
 .end-text { flex:1; }
 .end-text .big {
-  font-size:2.6vw; font-weight:700; color:#fff; line-height:1.35;
+  font-size:calc(2.6vw * var(--ts)); font-weight:700; color:#fff; line-height:1.35;
 }
 .end-text .big em { font-style:normal; color:#f39c12; }
 .end-tags { display:flex; flex-wrap:wrap; gap:2.5% 1.5%; margin-top:6%; }
 .tag {
-  padding:.55% 1.8%; border-radius:40px; font-size:1.1vw; font-weight:600;
+  padding:.55% 1.8%; border-radius:40px; font-size:calc(1.1vw * var(--ts)); font-weight:600;
   color:#fff; background:linear-gradient(90deg,rgba(243,156,18,.25),rgba(231,76,60,.25));
   border:1px solid rgba(255,255,255,.25);
   transition:all .3s ease;
@@ -239,7 +244,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 
 /* ---------- SLIDE 7 : Fonction production (3) — liens & organigramme ---------- */
 .slide7 { background:linear-gradient(120deg,#16224a 0%,#2c3e70 100%); flex-direction:column; }
-.slide7 .sub { font-size:1.5vw; color:#f39c12; font-weight:600; letter-spacing:1px; align-self:flex-start; margin-bottom:1.5%; }
+.slide7 .sub { font-size:calc(1.5vw * var(--ts)); color:#f39c12; font-weight:600; letter-spacing:1px; align-self:flex-start; margin-bottom:1.5%; }
 .org-wrap { display:flex; align-items:center; gap:3.5%; width:100%; height:72%; }
 .org-chart { flex:1.1; display:flex; align-items:center; justify-content:center; height:100%; }
 .org-chart img {
@@ -257,8 +262,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 }
 .link-chip:nth-child(even) { border-left-color:#e74c3c; }
 .link-chip:hover { background:rgba(255,255,255,.14); transform:translateX(8px); box-shadow:0 8px 25px rgba(0,0,0,.35); }
-.link-chip .lc-ico { font-size:1.6vw; min-width:1.8vw; text-align:center; }
-.link-chip .lc-txt { font-size:1vw; color:#e6ebff; font-weight:300; line-height:1.35; }
+.link-chip .lc-ico { font-size:calc(1.6vw * var(--ts)); min-width:1.8vw; text-align:center; }
+.link-chip .lc-txt { font-size:calc(1vw * var(--ts)); color:#e6ebff; font-weight:300; line-height:1.35; }
 .link-chip .lc-txt b { color:#fff; font-weight:600; }
 
 /* ---------- SLIDE 8 : L'environnement de l'entreprise ---------- */
@@ -273,10 +278,10 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .env-card.global { border-top:5px solid #f39c12; }
 .env-card.local { border-top:5px solid #e74c3c; }
 .env-head { display:flex; align-items:center; gap:2%; margin-bottom:1.5%; }
-.env-head .env-ico { font-size:2.6vw; }
-.env-head h3 { font-size:1.8vw; color:#fff; font-weight:700; }
+.env-head .env-ico { font-size:calc(2.6vw * var(--ts)); }
+.env-head h3 { font-size:calc(1.8vw * var(--ts)); color:#fff; font-weight:700; }
 .env-head .env-badge {
-  margin-left:auto; font-size:1vw; font-weight:600; letter-spacing:1px;
+  margin-left:auto; font-size:calc(1vw * var(--ts)); font-weight:600; letter-spacing:1px;
   padding:.4% 1.4%; border-radius:30px; color:#fff;
 }
 .env-card.global .env-badge { background:linear-gradient(90deg,#f39c12,#e67e22); }
@@ -284,13 +289,13 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .env-items { display:grid; grid-template-columns:1fr 1fr; gap:4% 6%; margin-top:2%; }
 .env-item { display:flex; align-items:center; gap:3%; padding:1.2% 0; }
 .env-item .ei-num {
-  font-size:1.6vw; font-weight:900; color:#f39c12; min-width:6%;
+  font-size:calc(1.6vw * var(--ts)); font-weight:900; color:#f39c12; min-width:6%;
   text-align:center;
 }
 .env-card.local .env-item .ei-num { color:#e74c3c; }
-.env-item .ei-txt { font-size:1.15vw; color:#e6ebff; font-weight:300; }
+.env-item .ei-txt { font-size:calc(1.15vw * var(--ts)); color:#e6ebff; font-weight:300; }
 .env-item:hover .ei-txt { color:#fff; }
-.env-card .big-ico { position:absolute; right:-3%; bottom:-10%; font-size:8vw; opacity:.08; }
+.env-card .big-ico { position:absolute; right:-3%; bottom:-10%; font-size:calc(8vw * var(--tsh)); opacity:.08; }
 
 /* ---------- SLIDE 9 : Évolution du marché ---------- */
 .slide9 { background:linear-gradient(135deg,#15224a 0%,#1e2d50 60%,#24356b 100%); flex-direction:column; }
@@ -304,11 +309,11 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .evo-card .evo-era {
   display:flex; align-items:center; gap:3%; margin-bottom:1.5%;
 }
-.evo-card .evo-era .ee-ico { font-size:2.8vw; }
-.evo-card .evo-era h3 { font-size:1.7vw; font-weight:900; color:#fff; line-height:1.3; }
+.evo-card .evo-era .ee-ico { font-size:calc(2.8vw * var(--tsh)); }
+.evo-card .evo-era h3 { font-size:calc(1.7vw * var(--ts)); font-weight:900; color:#fff; line-height:1.3; }
 .evo-card .evo-badge {
   display:inline-block; margin-bottom:1.5%; padding:.35% 1.4%;
-  border-radius:30px; font-size:1vw; font-weight:700; letter-spacing:1px; color:#fff;
+  border-radius:30px; font-size:calc(1vw * var(--ts)); font-weight:700; letter-spacing:1px; color:#fff;
 }
 .evo-card.old { border-top:5px solid #e74c3c; }
 .evo-card.old .evo-badge { background:linear-gradient(90deg,#e74c3c,#c0392b); }
@@ -316,23 +321,23 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .evo-card.new .evo-badge { background:linear-gradient(90deg,#f39c12,#e67e22); }
 .evo-card ul { list-style:none; margin-top:.5%; }
 .evo-card li {
-  font-size:1.12vw; color:#e6ebff; font-weight:300; padding:.6% 0 .6% 2%;
+  font-size:calc(1.12vw * var(--ts)); color:#e6ebff; font-weight:300; padding:.6% 0 .6% 2%;
   position:relative; line-height:1.45;
 }
 .evo-card li::before { content:'▸'; color:#f39c12; position:absolute; left:0; }
 .evo-card.old li::before { color:#e74c3c; }
 .evo-arrow {
   display:flex; align-items:center; justify-content:center;
-  font-size:2.4vw; color:#f39c12; font-weight:900; min-width:3%;
+  font-size:calc(2.4vw * var(--ts)); color:#f39c12; font-weight:900; min-width:3%;
   animation:pulseArrow 2s infinite;
 }
-.evo-foot { margin-top:1.5%; font-size:1.05vw; color:rgba(255,255,255,.55); font-weight:300; letter-spacing:1px; }
+.evo-foot { margin-top:1.5%; font-size:calc(1.05vw * var(--ts)); color:rgba(255,255,255,.55); font-weight:300; letter-spacing:1px; }
 .evo-foot b { color:#f39c12; font-weight:600; }
 
 /* ---------- SLIDE 10 : Évolution du marché (2) — 3 ères ---------- */
 .slide10 { background:linear-gradient(135deg,#15224a 0%,#1e2d50 60%,#24356b 100%); flex-direction:column; }
 .slide10 h2, .slide11 h2, .slide12 h2, .slide13 h2 {
-  font-size:3.2vw; color:#fff; font-weight:700; margin-bottom:.5%; align-self:flex-start;
+  font-size:calc(3.2vw * var(--tsh)); color:#fff; font-weight:700; margin-bottom:.5%; align-self:flex-start;
 }
 .slide10 .ribbon, .slide11 .ribbon, .slide12 .ribbon, .slide13 .ribbon {
   width:8%; height:5px; background:linear-gradient(90deg,#f39c12,#e74c3c);
@@ -345,13 +350,13 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   border-color:#f39c12;
 }
 .evo-card.realtime .evo-badge { background:linear-gradient(90deg,#f39c12,#e74c3c); }
-.evo-card.realtime .ee-ico { font-size:3vw; }
+.evo-card.realtime .ee-ico { font-size:calc(3vw * var(--tsh)); }
 
 /* ---------- SLIDE 11 : Types de production (intercalaire) ---------- */
 .slide11 { background:linear-gradient(135deg,#e74c3c 0%,#c0392b 55%,#8e2418 100%); flex-direction:column; }
-.slide11 h2 { font-size:4.2vw; font-weight:900; letter-spacing:2px; margin-bottom:0; }
+.slide11 h2 { font-size:calc(4.2vw * var(--tsh)); font-weight:900; letter-spacing:2px; margin-bottom:0; }
 .slide11 .sub-big {
-  font-size:1.5vw; color:rgba(255,255,255,.75); font-weight:300; letter-spacing:1px;
+  font-size:calc(1.5vw * var(--ts)); color:rgba(255,255,255,.75); font-weight:300; letter-spacing:1px;
   margin-top:.8%; align-self:flex-start;
 }
 .axe-grid {
@@ -368,9 +373,9 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   background:rgba(255,255,255,.22); transform:translateY(-6px) scale(1.02);
   box-shadow:0 15px 40px rgba(0,0,0,.35);
 }
-.axe-item .ax-ico { font-size:3vw; min-width:2.6vw; }
-.axe-item .ax-num { font-size:1.6vw; font-weight:900; color:#ffe9c4; min-width:9%; text-align:center; }
-.axe-item .ax-txt { font-size:1.5vw; color:#fff; font-weight:600; line-height:1.3; }
+.axe-item .ax-ico { font-size:calc(3vw * var(--tsh)); min-width:2.6vw; }
+.axe-item .ax-num { font-size:calc(1.6vw * var(--ts)); font-weight:900; color:#ffe9c4; min-width:9%; text-align:center; }
+.axe-item .ax-txt { font-size:calc(1.5vw * var(--ts)); color:#fff; font-weight:600; line-height:1.3; }
 
 /* ---------- SLIDES 12 & 13 : Autonomie de conception et commande ---------- */
 .slide12 { background:linear-gradient(120deg,#1e2d50 0%,#2c3e70 100%); flex-direction:column; }
@@ -389,11 +394,11 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   box-shadow:0 18px 45px rgba(0,0,0,.45);
 }
 .role-head { display:flex; align-items:center; gap:2.5%; margin-bottom:1.5%; }
-.role-head .r-ico { font-size:2.6vw; }
-.role-head h3 { font-size:1.7vw; color:#fff; font-weight:700; }
+.role-head .r-ico { font-size:calc(2.6vw * var(--ts)); }
+.role-head h3 { font-size:calc(1.7vw * var(--ts)); color:#fff; font-weight:700; }
 .role-card ul { list-style:none; }
 .role-card li {
-  font-size:1.12vw; color:#e6ebff; font-weight:300; padding:.65% 0 .65% 2%;
+  font-size:calc(1.12vw * var(--ts)); color:#e6ebff; font-weight:300; padding:.65% 0 .65% 2%;
   position:relative; line-height:1.5;
 }
 .role-card li::before { content:'▸'; color:#f39c12; position:absolute; left:0; }
@@ -401,10 +406,10 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .role-foot {
   display:inline-flex; align-items:center; gap:1%;
   margin-top:1.2%; padding:.45% 1.4%; border-radius:30px;
-  font-size:1vw; font-weight:600; letter-spacing:1px; color:#fff;
+  font-size:calc(1vw * var(--ts)); font-weight:600; letter-spacing:1px; color:#fff;
   background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
 }
-.role-card .big-ico { position:absolute; right:-3%; bottom:-10%; font-size:8vw; opacity:.08; }
+.role-card .big-ico { position:absolute; right:-3%; bottom:-10%; font-size:calc(8vw * var(--tsh)); opacity:.08; }
 
 /* ---------- SLIDE 13 : Façonnier ---------- */
 .fac-wrap { width:100%; height:66%; margin-top:1%; display:flex; align-items:stretch; gap:2.5%; }
@@ -422,21 +427,21 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 }
 .fac-side .mini-note {
   display:flex; align-items:center; gap:3%;
-  font-size:1.05vw; color:#e6ebff; font-weight:300;
+  font-size:calc(1.05vw * var(--ts)); color:#e6ebff; font-weight:300;
   padding:1% 1.5%; border-radius:12px; background:rgba(255,255,255,.07);
   border-left:4px solid #e74c3c;
 }
 .fac-side .mini-note.m2 { border-left-color:#f39c12; }
 .fac-head { display:flex; align-items:center; gap:2.5%; margin-bottom:1.5%; }
-.fac-head .r-ico { font-size:2.8vw; }
-.fac-head h3 { font-size:1.8vw; color:#fff; font-weight:700; }
+.fac-head .r-ico { font-size:calc(2.8vw * var(--tsh)); }
+.fac-head h3 { font-size:calc(1.8vw * var(--ts)); color:#fff; font-weight:700; }
 .fac-card ul { list-style:none; margin-top:1%; }
 .fac-card li {
-  font-size:1.18vw; color:#e6ebff; font-weight:300; padding:.8% 0 .8% 2%;
+  font-size:calc(1.18vw * var(--ts)); color:#e6ebff; font-weight:300; padding:.8% 0 .8% 2%;
   position:relative; line-height:1.55;
 }
 .fac-card li::before { content:'▸'; color:#f39c12; position:absolute; left:0; }
-.fac-card .big-ico { position:absolute; right:-3%; bottom:-10%; font-size:9vw; opacity:.1; }
+.fac-card .big-ico { position:absolute; right:-3%; bottom:-10%; font-size:calc(9vw * var(--tsh)); opacity:.1; }
 
 /* ---------- RÉVÉLATION PAR CLIC (slides 9 & 10) ---------- */
 .step {
@@ -446,7 +451,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide.active .step.on { opacity:1; transform:none; }
 .step-cue {
   position:absolute; bottom:2.5%; left:50%; transform:translateX(-50%);
-  z-index:5; color:rgba(255,255,255,.65); font-size:.85vw; letter-spacing:1px;
+  z-index:5; color:rgba(255,255,255,.65); font-size:calc(.85vw * var(--ts)); letter-spacing:1px;
   white-space:nowrap; display:none;
   animation:cuePulse 1.8s ease-in-out infinite;
 }
@@ -456,7 +461,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide14 { background:linear-gradient(120deg,#0f1b3d 0%,#24356b 100%); flex-direction:column; }
 .slide15 { background:linear-gradient(120deg,#16224a 0%,#2c3e70 100%); flex-direction:column; }
 .slide14 h2, .slide15 h2 {
-  font-size:3vw; color:#fff; font-weight:700; align-self:flex-start;
+  font-size:calc(3vw * var(--tsh)); color:#fff; font-weight:700; align-self:flex-start;
 }
 .slide14 .ribbon, .slide15 .ribbon {
   width:8%; height:5px; background:linear-gradient(90deg,#f39c12,#e74c3c);
@@ -482,19 +487,19 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .ctrl-btn:hover { background:#f39c12; transform:scale(1.15); border-color:transparent; }
 .counter {
   position:fixed; bottom:2.8%; left:2.5%; z-index:50; color:#ecf0f1;
-  font-size:1vw; font-weight:600; letter-spacing:3px;
+  font-size:calc(1vw * var(--ts)); font-weight:600; letter-spacing:3px;
 }
-.counter b { color:#f39c12; font-size:1.4vw; }
+.counter b { color:#f39c12; font-size:calc(1.4vw * var(--ts)); }
 .jump { margin-left:1.2vw; display:inline-flex; align-items:center; gap:.4vw; vertical-align:middle; }
 .jump input {
   width:4vw; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35);
-  border-radius:8px; color:#fff; font-size:1vw; font-weight:600; padding:.22vw .45vw; outline:none;
+  border-radius:8px; color:#fff; font-size:calc(1vw * var(--ts)); font-weight:600; padding:.22vw .45vw; outline:none;
   transition:all .25s ease; letter-spacing:1px;
 }
 .jump input:focus { border-color:#f39c12; background:rgba(243,156,18,.18); box-shadow:0 0 12px rgba(243,156,18,.35); }
 .jump button {
   background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); color:#fff;
-  border-radius:8px; font-size:.95vw; padding:.3vw .65vw; cursor:pointer;
+  border-radius:8px; font-size:calc(.95vw * var(--ts)); padding:.3vw .65vw; cursor:pointer;
   transition:all .25s ease; letter-spacing:1px;
 }
 .jump button:hover { background:#f39c12; color:#16130a; border-color:transparent; }
@@ -511,21 +516,21 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   padding:2.4vh 2vw; width:min(46vw,640px); max-height:82vh; overflow:auto;
   box-shadow:0 24px 70px rgba(0,0,0,.6);
 }
-.toc-card h3 { margin:0 0 1.6vh; color:#f39c12; font-size:1.8vw; letter-spacing:2px; }
+.toc-card h3 { margin:0 0 1.6vh; color:#f39c12; font-size:calc(1.8vw * var(--ts)); letter-spacing:2px; }
 .toc-list { display:flex; flex-direction:column; gap:.6vh; }
 .toc-item {
   display:flex; align-items:center; gap:1vw; text-align:left; width:100%;
   background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
-  border-radius:10px; color:#ecf0f1; font-size:1.15vw; padding:1vh 1vw; cursor:pointer;
+  border-radius:10px; color:#ecf0f1; font-size:calc(1.15vw * var(--ts)); padding:1vh 1vw; cursor:pointer;
   transition:all .2s ease;
 }
 .toc-item:hover { background:rgba(243,156,18,.18); border-color:#f39c12; }
-.toc-item .n { color:#f39c12; font-weight:800; font-size:1.3vw; min-width:2.4vw; }
-.toc-item .num { margin-left:auto; opacity:.6; font-size:.9vw; }
+.toc-item .n { color:#f39c12; font-weight:800; font-size:calc(1.3vw * var(--ts)); min-width:2.4vw; }
+.toc-item .num { margin-left:auto; opacity:.6; font-size:calc(.9vw * var(--ts)); }
 .toc-close {
   display:block; margin:1.6vh 0 0 auto; background:rgba(255,255,255,.12);
   border:1px solid rgba(255,255,255,.3); border-radius:8px; color:#fff;
-  padding:.4vw 1vw; font-size:1vw; cursor:pointer;
+  padding:.4vw 1vw; font-size:calc(1vw * var(--ts)); cursor:pointer;
 }
 .toc-close:hover { background:#f39c12; color:#16130a; }
 
@@ -534,7 +539,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .dot.on { background:#f39c12; width:32px; border-radius:6px; }
 .hint {
   position:fixed; bottom:9%; left:50%; transform:translateX(-50%); z-index:50;
-  color:rgba(255,255,255,.55); font-size:.85vw; letter-spacing:1px;
+  color:rgba(255,255,255,.55); font-size:calc(.85vw * var(--ts)); letter-spacing:1px;
   animation:hintFade 1s 2.5s forwards;
 }
 @keyframes hintFade { to { opacity:0; visibility:hidden; } }
@@ -570,7 +575,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide30 { background:linear-gradient(120deg,#1e2d50 0%,#2c3e70 100%); flex-direction:column; }
 .slide16 h2,.slide17 h2,.slide18 h2,.slide19 h2,.slide20 h2,.slide21 h2,.slide22 h2,.slide23 h2,
 .slide24 h2,.slide25 h2,.slide26 h2,.slide27 h2,.slide28 h2,.slide29 h2,.slide30 h2 {
-  font-size:3vw; color:#fff; font-weight:700; align-self:flex-start;
+  font-size:calc(3vw * var(--tsh)); color:#fff; font-weight:700; align-self:flex-start;
 }
 .slide16 .ribbon,.slide17 .ribbon,.slide18 .ribbon,.slide19 .ribbon,.slide20 .ribbon,.slide21 .ribbon,.slide22 .ribbon,.slide23 .ribbon,
 .slide24 .ribbon,.slide25 .ribbon,.slide26 .ribbon,.slide27 .ribbon,.slide28 .ribbon,.slide29 .ribbon,.slide30 .ribbon {
@@ -599,8 +604,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 }
 .def-item:nth-child(even) { border-left-color:#e74c3c; }
 .def-item:hover { background:rgba(255,255,255,.14); transform:translateX(10px); box-shadow:0 8px 25px rgba(0,0,0,.35); }
-.def-item .d-ico { font-size:2.2vw; min-width:2.2vw; text-align:center; }
-.def-item .d-txt { font-size:1.4vw; color:#ecf0f1; font-weight:600; line-height:1.3; }
+.def-item .d-ico { font-size:calc(2.2vw * var(--ts)); min-width:2.2vw; text-align:center; }
+.def-item .d-txt { font-size:calc(1.4vw * var(--ts)); color:#ecf0f1; font-weight:600; line-height:1.3; }
 .def-item.wide { grid-column:1 / -1; }
 
 /* bandeau contexte / mots-clés */
@@ -608,7 +613,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   margin-top:2%; width:100%; padding:1.1% 0; border-radius:14px;
   display:flex; align-items:center; justify-content:center; gap:1.5%;
   background:linear-gradient(90deg,#f39c12,#e74c3c); color:#fff;
-  font-size:1.55vw; font-weight:700; letter-spacing:1px;
+  font-size:calc(1.55vw * var(--ts)); font-weight:700; letter-spacing:1px;
   box-shadow:0 12px 35px rgba(231,76,60,.35);
   transition:transform .3s ease;
 }
@@ -641,15 +646,15 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   transition:opacity .4s ease;
 }
 .quiz-front { cursor:pointer; }
-.quiz-front .q-ico { font-size:2.4vw; text-align:center; }
-.quiz-front .q-wd { font-size:1.35vw; font-weight:700; color:#fff; text-align:center; }
-.quiz-front .q-hint { font-size:.9vw; color:rgba(255,255,255,.6); font-weight:300; text-align:center; letter-spacing:1px; }
+.quiz-front .q-ico { font-size:calc(2.4vw * var(--ts)); text-align:center; }
+.quiz-front .q-wd { font-size:calc(1.35vw * var(--ts)); font-weight:700; color:#fff; text-align:center; }
+.quiz-front .q-hint { font-size:calc(.9vw * var(--ts)); color:rgba(255,255,255,.6); font-weight:300; text-align:center; letter-spacing:1px; }
 .quiz-item.flip .quiz-front { opacity:0; pointer-events:none; }
 .quiz-back { opacity:0; pointer-events:none; overflow:auto; }
 .quiz-item.flip .quiz-back { opacity:1; pointer-events:auto; }
-.q-quest { font-size:1vw; font-weight:600; color:#f39c12; line-height:1.3; }
+.q-quest { font-size:calc(1vw * var(--ts)); font-weight:600; color:#f39c12; line-height:1.3; }
 .q-opt {
-  font-size:.92vw; color:#e6ebff; font-weight:300; line-height:1.3;
+  font-size:calc(.92vw * var(--ts)); color:#e6ebff; font-weight:300; line-height:1.3;
   padding:.7% 1.4%; border-radius:8px; cursor:pointer; user-select:none;
   background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15);
   transition:all .25s ease;
@@ -658,19 +663,19 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .q-opt.good { background:rgba(46,204,113,.3); border-color:#2ecc71; color:#fff; font-weight:600; }
 .q-opt.bad { background:rgba(231,76,60,.3); border-color:#e74c3c; opacity:.65; }
 .q-opt.locked { pointer-events:none; }
-.q-verdict { font-size:.85vw; font-weight:600; color:#fff; min-height:1.1vw; }
+.q-verdict { font-size:calc(.85vw * var(--ts)); font-weight:600; color:#fff; min-height:1.1vw; }
 .q-def {
-  display:none; font-size:.85vw; color:#ffe9c4; font-weight:300; line-height:1.35;
+  display:none; font-size:calc(.85vw * var(--ts)); color:#ffe9c4; font-weight:300; line-height:1.35;
   padding:1.5% 2%; border-radius:8px; background:rgba(243,156,18,.14);
   border:1px dashed rgba(243,156,18,.5);
 }
 .q-def.show { display:block; }
 .q-back {
-  align-self:flex-start; font-size:.75vw; color:rgba(255,255,255,.55);
+  align-self:flex-start; font-size:calc(.75vw * var(--ts)); color:rgba(255,255,255,.55);
   cursor:pointer; letter-spacing:1px; transition:color .3s ease;
 }
 .q-back:hover { color:#f39c12; }
-.quiz-foot { margin-top:1%; font-size:1vw; color:rgba(255,255,255,.55); font-weight:300; letter-spacing:1px; }
+.quiz-foot { margin-top:1%; font-size:calc(1vw * var(--ts)); color:rgba(255,255,255,.55); font-weight:300; letter-spacing:1px; }
 .quiz-foot b { color:#f39c12; font-weight:600; }
 
 /* ---------- FONDS PHOTO (Wikimedia Commons, voir assets/IMAGES_CREDITS.md) ---------- */
@@ -706,63 +711,63 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide31, .slide50, .slide71 { background:linear-gradient(135deg,#e74c3c 0%,#c0392b 55%,#8e2418 100%); flex-direction:column; }
 .ss-diag { display:flex; flex-direction:column; align-items:center; width:100%; }
 .ss-topin { display:flex; align-items:center; gap:2%; margin-bottom:.4%; }
-.ss-mini { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:12px; padding:.6% 1.4%; font-size:1.25vw; font-weight:600; }
-.ss-down { color:#f39c12; font-weight:900; font-size:1.7vw; animation:pulseArrow 2s infinite; }
+.ss-mini { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:12px; padding:.6% 1.4%; font-size:calc(1.25vw * var(--ts)); font-weight:600; }
+.ss-down { color:#f39c12; font-weight:900; font-size:calc(1.7vw * var(--ts)); animation:pulseArrow 2s infinite; }
 .ss-chart { position:relative; display:flex; align-items:flex-end; gap:1.2%;
   width:68%; height:46%; margin:1.5% auto .5%;
   border-left:2px solid rgba(255,255,255,.35); border-bottom:2px solid rgba(255,255,255,.35); padding:0 2%; }
 .ss-bar { flex:1; border-radius:5px 5px 0 0; background:linear-gradient(180deg,#54a8f2,#2f7fd6); }
 .ss-bar.ov { background:linear-gradient(180deg,#7cd0ff,#3fa2ff); }
 .ss-capline { position:absolute; left:0; right:0; border-top:2px dashed #f39c12; opacity:.9; }
-.ss-caplab { position:absolute; right:.5%; transform:translateY(-115%); background:rgba(243,156,18,.92); color:#16130a; font-weight:800; font-size:.95vw; padding:.15% .7%; border-radius:8px; white-space:nowrap; }
-.ss-chcap { position:absolute; top:-5.5%; left:.2%; font-size:1.25vw; font-weight:700; }
-.ss-pcap { display:flex; justify-content:flex-end; width:68%; margin:0 auto; font-size:1.2vw; color:#f39c12; font-weight:600; }
+.ss-caplab { position:absolute; right:.5%; transform:translateY(-115%); background:rgba(243,156,18,.92); color:#16130a; font-weight:800; font-size:calc(.95vw * var(--ts)); padding:.15% .7%; border-radius:8px; white-space:nowrap; }
+.ss-chcap { position:absolute; top:-5.5%; left:.2%; font-size:calc(1.25vw * var(--ts)); font-weight:700; }
+.ss-pcap { display:flex; justify-content:flex-end; width:68%; margin:0 auto; font-size:calc(1.2vw * var(--ts)); color:#f39c12; font-weight:600; }
 .ss-2ch { display:flex; justify-content:center; gap:4%; width:100%; margin-top:1%; }
 .ss-2ch .pane { flex:1; max-width:44%; }
-.ss-2ch .pane h3 { font-size:1.3vw; margin-bottom:1.2%; color:#ecf0f1; font-weight:700; text-align:center; }
+.ss-2ch .pane h3 { font-size:calc(1.3vw * var(--ts)); margin-bottom:1.2%; color:#ecf0f1; font-weight:700; text-align:center; }
 .ss-2ch .ss-chart { width:100%; height:30%; margin:.5% auto; }
 .ss-2ch .ss-pcap { width:100%; }
 .ss-chart .ss-chcap { display:none; }
 .ss-chart.first .ss-chcap { display:block; }
 .ss-gantt { display:flex; flex-direction:column; gap:1.6%; width:82%; margin:.8% auto; }
 .ss-grow { display:flex; align-items:center; gap:1.2%; }
-.ss-glabel { width:12%; text-align:right; font-weight:700; font-size:1.2vw; flex:none; }
+.ss-glabel { width:12%; text-align:right; font-weight:700; font-size:calc(1.2vw * var(--ts)); flex:none; }
 .ss-gtrack { position:relative; flex:1; background:rgba(255,255,255,.06); border-radius:8px; height:5.4vh; min-height:44px; }
-.ss-gbar { position:absolute; top:14%; bottom:14%; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1vw; box-shadow:0 3px 12px rgba(0,0,0,.35); }
+.ss-gbar { position:absolute; top:14%; bottom:14%; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:calc(1vw * var(--ts)); box-shadow:0 3px 12px rgba(0,0,0,.35); }
 .ss-gbar.ga { background:linear-gradient(135deg,#8ec8ff,#4aa3f0); color:#0d1b34; }
 .ss-gbar.gb { background:linear-gradient(135deg,#b3bcc2,#7f8c9b); color:#101820; }
 .ss-gbar.gc { background:linear-gradient(135deg,#ffd97a,#f39c12); color:#231a05; }
-.ss-axis { display:flex; justify-content:flex-end; width:82%; margin:0 auto; font-size:1.15vw; color:#f39c12; font-weight:600; }
-.ss-intro { font-size:1.3vw; margin-bottom:1.2%; opacity:.95; }
-.ss-tbl { border-collapse:collapse; width:86%; margin:1.2% auto; font-size:1.05vw; background:rgba(10,18,38,.5); }
-.ss-tbl caption { font-size:1.35vw; font-weight:800; margin-bottom:1%; color:#f39c12; }
+.ss-axis { display:flex; justify-content:flex-end; width:82%; margin:0 auto; font-size:calc(1.15vw * var(--ts)); color:#f39c12; font-weight:600; }
+.ss-intro { font-size:calc(1.3vw * var(--ts)); margin-bottom:1.2%; opacity:.95; }
+.ss-tbl { border-collapse:collapse; width:86%; margin:1.2% auto; font-size:calc(1.05vw * var(--ts)); background:rgba(10,18,38,.5); }
+.ss-tbl caption { font-size:calc(1.35vw * var(--ts)); font-weight:800; margin-bottom:1%; color:#f39c12; }
 .ss-tbl th, .ss-tbl td { border:1px solid rgba(255,255,255,.22); padding:.5% .8%; text-align:center; }
 .ss-tbl th { background:linear-gradient(90deg,rgba(243,156,18,.28),rgba(231,76,60,.28)); font-weight:700; }
 .ss-tbl td:first-child, .ss-tbl th:first-child { text-align:left; background:rgba(255,255,255,.06); font-weight:600; }
 .ss-tbl tr.alt td { background:rgba(255,255,255,.035); }
-.ss-tbl .neg { color:#ff9b8a; font-size:.92vw; display:block; }
+.ss-tbl .neg { color:#ff9b8a; font-size:calc(.92vw * var(--ts)); display:block; }
 .ss-chain { display:flex; justify-content:center; align-items:stretch; gap:.5%; width:97%; margin:0 auto 2%; }
-.ss-node { flex:1; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:1% .6%; font-size:1.1vw; font-weight:700; display:flex; align-items:center; justify-content:center; text-align:center; transition:all .3s ease; }
-.ss-head { flex:none; width:9%; display:flex; align-items:center; justify-content:center; font-weight:800; color:#f39c12; font-size:1.05vw; }
-.ss-chain .orphe { color:#f39c12; font-weight:900; font-size:1.6vw; display:flex; align-items:center; flex:none; }
+.ss-node { flex:1; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:1% .6%; font-size:calc(1.1vw * var(--ts)); font-weight:700; display:flex; align-items:center; justify-content:center; text-align:center; transition:all .3s ease; }
+.ss-head { flex:none; width:9%; display:flex; align-items:center; justify-content:center; font-weight:800; color:#f39c12; font-size:calc(1.05vw * var(--ts)); }
+.ss-chain .orphe { color:#f39c12; font-weight:900; font-size:calc(1.6vw * var(--ts)); display:flex; align-items:center; flex:none; }
 .ss-tree { display:flex; flex-direction:column; align-items:center; gap:1%; margin:.5% auto 0; }
-.ss-tree .tbox { background:rgba(255,255,255,.1); border:2px solid rgba(255,255,255,.35); border-radius:12px; padding:.8% 2.4%; font-size:1.5vw; font-weight:800; }
-.ss-tree .tlinks { display:flex; gap:24%; font-size:1.5vw; color:#f39c12; font-weight:900; }
+.ss-tree .tbox { background:rgba(255,255,255,.1); border:2px solid rgba(255,255,255,.35); border-radius:12px; padding:.8% 2.4%; font-size:calc(1.5vw * var(--ts)); font-weight:800; }
+.ss-tree .tlinks { display:flex; gap:24%; font-size:calc(1.5vw * var(--ts)); color:#f39c12; font-weight:900; }
 .ss-tree .trow { display:flex; gap:14%; }
-.ss-tree .trow .tbox { font-size:1.35vw; padding:.7% 2%; font-weight:700; }
+.ss-tree .trow .tbox { font-size:calc(1.35vw * var(--ts)); padding:.7% 2%; font-weight:700; }
 .ss-tree .tn { color:#f39c12; font-weight:900; margin-right:.5em; }
 
 /* ===== Correctifs lisibilite ===== */
 .ss-tbl { color:#eef2ff; }
 .ss-tbl th { color:#fff; }
 .ss-tbl td:first-child { color:#fff; }
-.ss-intro, .ss-note { color:#ecf0f1; font-size:1.45vw; }
+.ss-intro, .ss-note { color:#ecf0f1; font-size:calc(1.45vw * var(--ts)); }
 .ss-glabel, .ss-chcap, .ss-tree .tbox, .ss-mini, .ss-node { color:#eef2ff; }
 
 /* ===== Correctif titres slides 31-70 ===== */
 .slide31, .slide32, .slide33, .slide34, .slide35, .slide36, .slide37, .slide38, .slide39, .slide40, .slide41, .slide42, .slide43, .slide44, .slide45, .slide46, .slide47, .slide48, .slide49, .slide50, .slide51, .slide52, .slide53, .slide54, .slide55, .slide56, .slide57, .slide58, .slide59, .slide60, .slide61, .slide62, .slide63, .slide64, .slide65, .slide66, .slide67, .slide68, .slide69, .slide70, .slide71, .slide72 { flex-direction:column; }
 .slide31 h2, .slide32 h2, .slide33 h2, .slide34 h2, .slide35 h2, .slide36 h2, .slide37 h2, .slide38 h2, .slide39 h2, .slide40 h2, .slide41 h2, .slide42 h2, .slide43 h2, .slide44 h2, .slide45 h2, .slide46 h2, .slide47 h2, .slide48 h2, .slide49 h2, .slide50 h2, .slide51 h2, .slide52 h2, .slide53 h2, .slide54 h2, .slide55 h2, .slide56 h2, .slide57 h2, .slide58 h2, .slide59 h2, .slide60 h2, .slide61 h2, .slide62 h2, .slide63 h2, .slide64 h2, .slide65 h2, .slide66 h2, .slide67 h2, .slide68 h2, .slide69 h2, .slide70 h2, .slide71 h2, .slide72 h2 {
-  font-size:3vw; color:#fff; font-weight:700; margin-bottom:.5%;
+  font-size:calc(3vw * var(--tsh)); color:#fff; font-weight:700; margin-bottom:.5%;
   align-self:flex-start;
 }
 .slide31 h2, .slide50 h2, .slide71 h2 { font-weight:900; margin-bottom:0; }
@@ -774,15 +779,15 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 /* ===== Slides 71-100 (slideshare OCR) ===== */
 .slide102 { background:linear-gradient(135deg,#e74c3c 0%,#c0392b 55%,#8e2418 100%); flex-direction:column; }
 .ss-steps { display:flex; flex-direction:column; gap:1%; width:78%; margin:1.2% auto; }
-.ss-step { display:flex; align-items:center; gap:2%; color:#eef2ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-left:4px solid #f39c12; border-radius:12px; padding:1.1% 2%; font-size:1.3vw; font-weight:600; }
-.ss-step .n { color:#f39c12; font-weight:900; font-size:1.45vw; min-width:3%; }
+.ss-step { display:flex; align-items:center; gap:2%; color:#eef2ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-left:4px solid #f39c12; border-radius:12px; padding:1.1% 2%; font-size:calc(1.3vw * var(--ts)); font-weight:600; }
+.ss-step .n { color:#f39c12; font-weight:900; font-size:calc(1.45vw * var(--ts)); min-width:3%; }
 .ss-img { display:flex; align-items:center; justify-content:center; width:100%; height:74%; }
 .ss-img img { max-width:88%; max-height:98%; border-radius:14px; padding:1.6%; background:rgba(255,255,255,.92); box-shadow:0 14px 45px rgba(0,0,0,.5); transition:transform .35s ease, box-shadow .35s ease; }
 .ss-img img:hover { transform:scale(1.03); box-shadow:0 20px 60px rgba(0,0,0,.6); }
 .ss-mods { display:grid; grid-template-columns:repeat(4,1fr); gap:1.6% 2%; width:92%; margin:1% auto; }
-.ss-mod { color:#eef2ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:1.4% 1.2%; font-size:1.02vw; text-align:center; }
-.ss-mod b { display:block; color:#f39c12; font-size:1.3vw; margin-bottom:.4%; }
-.ss-tbl td.c { font-weight:900; font-size:1.35vw; }
+.ss-mod { color:#eef2ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:1.4% 1.2%; font-size:calc(1.02vw * var(--ts)); text-align:center; }
+.ss-mod b { display:block; color:#f39c12; font-size:calc(1.3vw * var(--ts)); margin-bottom:.4%; }
+.ss-tbl td.c { font-weight:900; font-size:calc(1.35vw * var(--ts)); }
 
 /* ===== Correctif titres slides 71-100 ===== */
 .slide73, .slide74, .slide75, .slide76, .slide77, .slide78, .slide79, .slide80, .slide81, .slide82,
@@ -791,7 +796,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide73 h2, .slide74 h2, .slide75 h2, .slide76 h2, .slide77 h2, .slide78 h2, .slide79 h2, .slide80 h2, .slide81 h2, .slide82 h2,
 .slide83 h2, .slide84 h2, .slide85 h2, .slide86 h2, .slide87 h2, .slide88 h2, .slide89 h2, .slide90 h2, .slide91 h2, .slide92 h2,
 .slide93 h2, .slide94 h2, .slide95 h2, .slide96 h2, .slide97 h2, .slide98 h2, .slide99 h2, .slide102 h2, .slide103 h2, .slide104 h2 {
-  font-size:3vw; color:#fff; font-weight:700; margin-bottom:.5%;
+  font-size:calc(3vw * var(--tsh)); color:#fff; font-weight:700; margin-bottom:.5%;
   align-self:flex-start;
 }
 .slide102 h2 { font-weight:900; margin-bottom:0; }
@@ -808,7 +813,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide63 .org-chart img:hover { transform:none; box-shadow:none; }
 
 /* ===== Slides 101-130 (slideshare OCR) ===== */
-.ss-fx { color:#eef2ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2); border-left:4px solid #f39c12; border-radius:12px; padding:1.1% 2.2%; font-size:1.5vw; font-weight:700; width:max-content; max-width:92%; margin:.7% auto; }
+.ss-fx { color:#eef2ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2); border-left:4px solid #f39c12; border-radius:12px; padding:1.1% 2.2%; font-size:calc(1.5vw * var(--ts)); font-weight:700; width:max-content; max-width:92%; margin:.7% auto; }
 .ss-fx b { color:#f39c12; }
 .fx-imgs { display:flex; align-items:center; justify-content:center; gap:2.5%; width:100%; height:44%; margin-top:1.5%; }
 .fx-imgs img { max-height:100%; max-width:46%; border-radius:10px; background:rgba(255,255,255,.95); padding:.8%; box-shadow:0 8px 24px rgba(0,0,0,.35); }
@@ -816,9 +821,9 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .ss-saw .saw-teeth { position:absolute; inset:0; display:flex; gap:1.4%; }
 .ss-saw .saw-teeth i { flex:1; clip-path:polygon(0 0, 100% 100%, 0 100%); background:linear-gradient(180deg, rgba(243,156,18,.5), rgba(231,76,60,.16)); }
 .ss-saw .saw-avg { position:absolute; left:0; right:0; top:50%; border-top:2px dashed #7cd0ff; }
-.ss-saw .saw-lab { position:absolute; color:#eef2ff; font-weight:800; font-size:1.25vw; }
+.ss-saw .saw-lab { position:absolute; color:#eef2ff; font-weight:800; font-size:calc(1.25vw * var(--ts)); }
 .ss-saw .saw-q { left:1.5%; top:-7%; color:#f39c12; }
-.ss-saw .saw-m { right:0; top:36%; color:#7cd0ff; font-weight:700; font-size:1.05vw; }
+.ss-saw .saw-m { right:0; top:36%; color:#7cd0ff; font-weight:700; font-size:calc(1.05vw * var(--ts)); }
 .ss-saw .saw-0 { left:-.6%; bottom:-9%; }
 .ss-saw .saw-t { right:0; bottom:-10%; color:rgba(255,255,255,.7); font-weight:600; }
 
@@ -829,7 +834,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide105 h2, .slide106 h2, .slide107 h2, .slide108 h2, .slide109 h2, .slide110 h2, .slide111 h2, .slide112 h2, .slide113 h2, .slide114 h2,
 .slide115 h2, .slide116 h2, .slide117 h2, .slide118 h2, .slide119 h2, .slide120 h2, .slide121 h2, .slide122 h2, .slide123 h2, .slide124 h2,
 .slide125 h2, .slide126 h2, .slide127 h2, .slide128 h2, .slide129 h2, .slide130 h2, .slide131 h2, .slide132 h2, .slide133 h2, .slide134 h2 {
-  font-size:3vw; color:#fff; font-weight:700; margin-bottom:.5%;
+  font-size:calc(3vw * var(--tsh)); color:#fff; font-weight:700; margin-bottom:.5%;
   align-self:flex-start;
 }
 .slide105 .ribbon, .slide106 .ribbon, .slide107 .ribbon, .slide108 .ribbon, .slide109 .ribbon, .slide110 .ribbon, .slide111 .ribbon, .slide112 .ribbon, .slide113 .ribbon, .slide114 .ribbon,
@@ -839,10 +844,10 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   border-radius:5px; margin-bottom:3%; align-self:flex-start;
 }
 /* Slide 124 : contenu dense, on compacte pour eviter le debordement */
-.slide128 .ss-intro { font-size:1.2vw; margin:.1% auto .3%; }
+.slide128 .ss-intro { font-size:calc(1.2vw * var(--ts)); margin:.1% auto .3%; }
 .slide128 .ss-img { height:57%; }
 .slide128 .ss-img img { max-height:94%; }
-.slide128 .ss-fx { font-size:1.3vw; padding:.7% 1.8%; margin-top:.3%; }
+.slide128 .ss-fx { font-size:calc(1.3vw * var(--ts)); padding:.7% 1.8%; margin-top:.3%; }
 
 /* ===== Slides 131-170 (slideshare OCR) ===== */
 /* Intercalaires rouges 136/153/166 */
@@ -857,7 +862,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide147 h2, .slide148 h2, .slide149 h2, .slide150 h2, .slide151 h2, .slide152 h2, .slide153 h2, .slide154 h2, .slide155 h2, .slide156 h2,
 .slide157 h2, .slide158 h2, .slide162 h2, .slide163 h2, .slide164 h2, .slide165 h2, .slide166 h2, .slide167 h2, .slide168 h2,
 .slide169 h2, .slide170 h2, .slide171 h2, .slide172 h2, .slide173 h2, .slide177 h2, .slide178 h2, .slide179 h2, .slide180 h2 {
-  font-size:3vw; color:#fff; font-weight:700; margin-bottom:.5%;
+  font-size:calc(3vw * var(--tsh)); color:#fff; font-weight:700; margin-bottom:.5%;
   align-self:flex-start;
 }
 .slide135 .ribbon, .slide136 .ribbon, .slide137 .ribbon, .slide138 .ribbon, .slide139 .ribbon, .slide143 .ribbon, .slide144 .ribbon, .slide145 .ribbon, .slide146 .ribbon,
@@ -884,7 +889,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide193 h2, .slide194 h2, .slide195 h2, .slide196 h2, .slide197 h2, .slide198 h2, .slide199 h2, .slide200 h2, .slide201 h2, .slide202 h2,
 .slide203 h2, .slide204 h2, .slide205 h2, .slide206 h2, .slide207 h2, .slide208 h2, .slide209 h2, .slide210 h2, .slide211 h2, .slide212 h2,
 .slide213 h2, .slide214 h2, .slide215 h2, .slide216 h2, .slide217 h2, .slide218 h2, .slide219 h2, .slide220 h2, .slide221 h2, .slide222 h2 {
-  font-size:3vw; color:#fff; font-weight:700; margin-bottom:.5%;
+  font-size:calc(3vw * var(--tsh)); color:#fff; font-weight:700; margin-bottom:.5%;
   align-self:flex-start;
 }
 .slide181 .ribbon, .slide182 .ribbon, .slide183 .ribbon, .slide184 .ribbon, .slide185 .ribbon, .slide186 .ribbon, .slide187 .ribbon, .slide188 .ribbon, .slide192 .ribbon,
@@ -895,15 +900,15 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   border-radius:5px; margin-bottom:3%; align-self:flex-start;
 }
 /* Compactions specifiques */
-.slide195 .ss-step { padding:.7% 1.6%; font-size:1.1vw; }
+.slide195 .ss-step { padding:.7% 1.6%; font-size:calc(1.1vw * var(--ts)); }
 .slide195 .ss-steps { width:86%; }
-.slide222 .ss-tbl { width:94%; font-size:1.05vw; }
+.slide222 .ss-tbl { width:94%; font-size:calc(1.05vw * var(--ts)); }
 .slide222 .ss-tbl td, .slide222 .ss-tbl th { padding:.8% 1%; }
 
 /* ===== Correctif titres : quiz des chapitres 3 a 7 ===== */
 .slide100, .slide101, .slide140, .slide141, .slide159, .slide160, .slide174, .slide175, .slide189, .slide190, .slide223, .slide224 { flex-direction:column; }
 .slide100 h2, .slide101 h2, .slide140 h2, .slide141 h2, .slide159 h2, .slide160 h2, .slide174 h2, .slide175 h2, .slide189 h2, .slide190 h2, .slide223 h2, .slide224 h2 {
-  font-size:3vw; color:#fff; font-weight:700; margin-bottom:.5%;
+  font-size:calc(3vw * var(--tsh)); color:#fff; font-weight:700; margin-bottom:.5%;
   align-self:flex-start;
 }
 .slide100 .ribbon, .slide101 .ribbon, .slide140 .ribbon, .slide141 .ribbon, .slide159 .ribbon, .slide160 .ribbon, .slide174 .ribbon, .slide175 .ribbon, .slide189 .ribbon, .slide190 .ribbon, .slide223 .ribbon, .slide224 .ribbon {
@@ -914,9 +919,9 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 /* Quiz chapitres 3 a 7 : verso compact pour les definitions longues */
 .quiz-compact .quiz-grid { height:78%; }
 .quiz-compact .quiz-face { gap:2.5%; padding:3% 6%; }
-.quiz-compact .q-opt { font-size:.86vw; line-height:1.25; padding:.55% 1.2%; }
-.quiz-compact .q-def { font-size:.78vw; line-height:1.3; padding:1% 1.5%; }
-.quiz-compact .q-verdict { font-size:.8vw; min-height:1vw; }
+.quiz-compact .q-opt { font-size:calc(.86vw * var(--ts)); line-height:1.25; padding:.55% 1.2%; }
+.quiz-compact .q-def { font-size:calc(.78vw * var(--ts)); line-height:1.3; padding:1% 1.5%; }
+.quiz-compact .q-verdict { font-size:calc(.8vw * var(--ts)); min-height:1vw; }
 
 /* ===== Alignement vertical des titres ===== */
 /* Titre et contenu alignes en haut, meme marge pour toutes les slides */
@@ -1140,7 +1145,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 /* Slides denses : grille reduite pour garder la note au-dessus du compteur */
 .slide206 .def-grid { height:54%; gap:1.6% 2%; margin-top:.6%; }
 .slide206 .ss-fx { margin:.4% auto; }
-.slide206 .ss-note { font-size:1.25vw; margin-top:.3%; }
+.slide206 .ss-note { font-size:calc(1.25vw * var(--ts)); margin-top:.3%; }
 /* ===== FONDS PHOTO PAR CHAPITRE ===== */
 /* Un thème visuel par chapitre, avec de légères variations d'image,
    de cadrage et de voile d'une slide à l'autre. */
@@ -1356,7 +1361,120 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 .slide176 { flex-direction:column; justify-content:flex-start; padding-top:28vh; background: linear-gradient(rgba(11,18,37,0.80), rgba(11,18,37,0.90)), url('assets/bg_lean_online.jpg') center 50%/cover no-repeat; }
 .slide191 { flex-direction:column; justify-content:flex-start; padding-top:28vh; background: linear-gradient(rgba(11,18,37,0.80), rgba(11,18,37,0.90)), url('assets/bg_port_dusk.jpg') center 50%/cover no-repeat; }
 /* picto des intercalaires : grand, en bas a droite, comme la slide 3 */
-.slide31 .picto, .slide50 .picto, .slide71 .picto, .slide102 .picto, .slide142 .picto, .slide161 .picto, .slide176 .picto, .slide191 .picto { font-size:10vw; position:absolute; right:6%; bottom:5%; opacity:.45; animation:floaty 3.5s ease-in-out infinite; }
+.slide31 .picto, .slide50 .picto, .slide71 .picto, .slide102 .picto, .slide142 .picto, .slide161 .picto, .slide176 .picto, .slide191 .picto { font-size:calc(10vw * var(--tsh)); position:absolute; right:6%; bottom:5%; opacity:.45; animation:floaty 3.5s ease-in-out infinite; }
+
+/* ============================================================
+   TAILLE DU TEXTE — zoom navigateur (Ctrl +/-) + boutons A− / A+
+   --ts multiplie toutes les tailles de police exprimées en vw.
+   ============================================================ */
+
+/* Contrôle intégré à la barre de navigation */
+.ts-ctrl {
+  display:flex; align-items:center; gap:6px; padding:5px 8px;
+  border-radius:40px; border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1); backdrop-filter:blur(8px);
+}
+.ts-btn {
+  width:36px; height:36px; border-radius:50%; border:none; cursor:pointer;
+  background:rgba(255,255,255,.14); color:#fff; font-family:inherit;
+  font-size:14px; font-weight:700; line-height:1; display:flex;
+  align-items:center; justify-content:center; transition:all .2s ease;
+}
+.ts-btn:hover { background:#f39c12; color:#16130a; transform:scale(1.1); }
+.ts-level {
+  min-width:46px; text-align:center; color:#fff; font-size:12px;
+  font-weight:600; letter-spacing:.5px; user-select:none;
+}
+
+/* --- Dès que le texte est agrandi : la slide défile si nécessaire --- */
+body.ts-scroll .slide.active {
+  overflow-y:auto; overflow-x:hidden;
+  justify-content:safe center;
+  padding-bottom:12vh;
+  scrollbar-width:thin; scrollbar-color:#f39c12 rgba(255,255,255,.08);
+}
+body.ts-scroll .slide.active::-webkit-scrollbar { width:8px; }
+body.ts-scroll .slide.active::-webkit-scrollbar-track { background:rgba(255,255,255,.06); }
+body.ts-scroll .slide.active::-webkit-scrollbar-thumb { background:#f39c12; border-radius:8px; }
+body.ts-scroll .slide.active > * { flex-shrink:0; }
+/* Quiz : la grille devient une rangée souple (flex-wrap). Intérêt : la hauteur
+   des cartes est calculée à leur largeur réelle, donc le texte qui passe sur
+   deux lignes n'est jamais coupé. Au repos la carte prend la hauteur de son
+   recto ; retournée, elle s'étire pour montrer toutes ses réponses. */
+body.ts-scroll .quiz-grid,
+body.ts-scroll .quiz-compact .quiz-grid {
+  display:flex; flex-wrap:wrap; align-content:flex-start; align-items:stretch;
+  height:auto; gap:2vh 2%;
+}
+body.ts-scroll .quiz-item { flex:1 1 30%; min-width:0; }
+body.ts-stack .quiz-item { flex:1 1 46%; }
+body.ts-scroll .quiz-back { display:none; }
+body.ts-scroll .quiz-item.flip .quiz-back {
+  display:block; position:relative; inset:auto; padding:3% 7%;
+}
+body.ts-scroll .quiz-item:not(.flip) .quiz-front {
+  position:relative; inset:auto; padding:2% 6%; gap:1.2vh;
+}
+body.ts-scroll .quiz-item.flip .quiz-front { display:none; }
+/* Grands blocs « phrase-clé + schéma » : la hauteur fixe couperait le texte
+   en haut et en bas ; on laisse le bloc grandir (la slide défile). */
+body.ts-scroll .end-wrap { height:auto; min-height:56%; }
+/* Grilles de définitions : hauteur libre, les lignes s'ajustent au texte
+   (sinon la grille s'étire et laisse de grands vides). */
+body.ts-scroll .def-grid { height:auto; grid-auto-rows:auto; }
+body.ts-scroll .def-item { min-height:8vh; }
+/* Schémas en boîtes (entrée → processus → sortie) : la boîte prend la
+   hauteur du texte au lieu de le couper (elle a un overflow:hidden). */
+body.ts-scroll .flow { height:auto; }
+body.ts-scroll .flow-box { overflow:visible; }
+
+/* --- Mode grand texte : les groupes côte à côte s'empilent --- */
+body.ts-stack .slide.active { justify-content:flex-start; padding-bottom:14vh; }
+
+/* Deux cartes / deux blocs côte à côte -> l'un sous l'autre */
+body.ts-stack .roles,
+body.ts-stack .twin,
+body.ts-stack .env-grid,
+body.ts-stack .fac-wrap,
+body.ts-stack .evo-wrap,
+body.ts-stack .ss-2ch {
+  flex-direction:column; height:auto; gap:2vh; margin-top:2vh;
+}
+body.ts-stack .roles > .role-card,
+body.ts-stack .twin > .twin-card,
+body.ts-stack .env-grid > .env-card,
+body.ts-stack .fac-wrap > *,
+body.ts-stack .evo-wrap > .evo-card,
+body.ts-stack .ss-2ch > .pane {
+  flex:0 0 auto; width:100%; max-width:100%;
+}
+body.ts-stack .role-card .card-img {
+  width:auto; max-width:100%; max-height:30vh; height:auto; margin:1% auto;
+}
+body.ts-stack .ss-2ch .ss-chart { height:22vh; }
+body.ts-stack .ss-note { margin-top:2.5vh; }
+body.ts-stack .evo-arrow { transform:rotate(90deg); margin:0 auto; }
+
+/* Équation « A + B = C » (slide 4) : les boîtes passent l'une sous l'autre */
+body.ts-stack .equation { flex-direction:column; height:auto; gap:1.2vh; }
+body.ts-stack .equation > .eq-box,
+body.ts-stack .equation > .operator {
+  flex:0 0 auto; width:100%; height:auto; line-height:1;
+}
+body.ts-stack .equation > .operator { text-align:center; }
+body.ts-stack .equation > .eq-box { min-height:16vh; padding:2%; }
+
+/* Grilles de définitions : 2 colonnes au lieu de 3 pour élargir le texte */
+body.ts-stack .def-grid {
+  grid-template-columns:repeat(2,1fr); height:auto; grid-auto-rows:auto;
+}
+body.ts-stack .def-grid .def-item { min-height:8vh; }
+body.ts-stack .axe-grid { height:auto; grid-auto-rows:auto; }
+body.ts-stack .ss-mods { grid-template-columns:repeat(2,1fr); grid-auto-rows:auto; }
+
+/* En mode empilé, le pied de quiz passe sous la barre de navigation :
+   on le masque (chaque carte indique déjà « cliquez pour le quiz »). */
+body.ts-stack .quiz-foot { display:none; }
 </style>
 </head>
 <body>
@@ -1400,8 +1518,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <span style="left:58%; animation-delay:4s;"></span><span style="left:70%; animation-delay:5s;"></span>
       <span style="left:82%; animation-delay:6s;"></span><span style="left:92%; animation-delay:7s;"></span>
     </div>
-    <h2 class="anim" style="font-size:4.5vw;">Chapitre 1</h2>
-    <h2 class="anim d2" style="font-size:4.5vw; font-weight:900;">Fonction production dans l'entreprise</h2>
+    <h2 class="anim" style="font-size:calc(4.5vw * var(--tsh));">Chapitre 1</h2>
+    <h2 class="anim d2" style="font-size:calc(4.5vw * var(--tsh)); font-weight:900;">Fonction production dans l'entreprise</h2>
     <div class="picto anim d3">🏭</div>
   </section>
 
@@ -1603,7 +1721,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <div class="evo-card old step" data-step="1">
         <div class="evo-era">
           <div class="ee-ico">🕰️</div>
-          <h3 style="font-size:1.4vw;">Produire puis vendre</h3>
+          <h3 style="font-size:calc(1.4vw * var(--ts));">Produire puis vendre</h3>
         </div>
         <span class="evo-badge">📜 Gestion manuelle</span>
         <ul style="margin-top:1%;">
@@ -1616,7 +1734,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <div class="evo-card new step" data-step="2">
         <div class="evo-era">
           <div class="ee-ico">🤝</div>
-          <h3 style="font-size:1.4vw;">Produire ce qui sera vendu</h3>
+          <h3 style="font-size:calc(1.4vw * var(--ts));">Produire ce qui sera vendu</h3>
         </div>
         <span class="evo-badge">⚡ Gestion informatisée</span>
         <ul style="margin-top:1%;">
@@ -1629,7 +1747,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <div class="evo-card new realtime step" data-step="3">
         <div class="evo-era">
           <div class="ee-ico">⚡</div>
-          <h3 style="font-size:1.4vw;">Produire ce qui est vendu</h3>
+          <h3 style="font-size:calc(1.4vw * var(--ts));">Produire ce qui est vendu</h3>
         </div>
         <span class="evo-badge">🛰️ Suivi temps réel</span>
         <ul style="margin-top:1%;">
@@ -1936,7 +2054,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
           <li><b style="color:#f39c12;">Objectif :</b> fiabilité pour assurer la productivité</li>
         </ul>
         <span class="role-foot">🛤️ Objectif : fiabilité → productivité</span>
-        <div class="big-ico" style="font-size:14vw; opacity:.1;">🚀</div>
+        <div class="big-ico" style="font-size:calc(14vw * var(--tsh)); opacity:.1;">🚀</div>
       </div>
     </div>
   </section>
@@ -2371,8 +2489,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <span style="left:58%; animation-delay:4s;"></span><span style="left:70%; animation-delay:5s;"></span>
       <span style="left:82%; animation-delay:6s;"></span><span style="left:92%; animation-delay:7s;"></span>
     </div>
-    <h2 class="anim" style="font-size:4.5vw;">Chapitre 2</h2>
-    <h2 class="anim d2" style="font-size:4.5vw; font-weight:900;">Planification</h2>
+    <h2 class="anim" style="font-size:calc(4.5vw * var(--tsh));">Chapitre 2</h2>
+    <h2 class="anim d2" style="font-size:calc(4.5vw * var(--tsh)); font-weight:900;">Planification</h2>
     <div class="picto anim d3">📆</div>
   </section>
 
@@ -2769,8 +2887,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <span style="left:58%; animation-delay:4s;"></span><span style="left:70%; animation-delay:5s;"></span>
       <span style="left:82%; animation-delay:6s;"></span><span style="left:92%; animation-delay:7s;"></span>
     </div>
-    <h2 class="anim" style="font-size:3vw;">Méthode de gestion de production</h2>
-    <h2 class="anim d2" style="font-size:4.5vw; font-weight:900;">MRP / MRP2</h2>
+    <h2 class="anim" style="font-size:calc(3vw * var(--tsh));">Méthode de gestion de production</h2>
+    <h2 class="anim d2" style="font-size:calc(4.5vw * var(--tsh)); font-weight:900;">MRP / MRP2</h2>
     <div class="picto anim d3">🧮</div>
   </section>
 
@@ -2956,7 +3074,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   <section class="slide slide60 t-blur" data-i="59" data-t="Flou">
     <div class="ribbon anim"></div>
     <h2 class="anim">Calcul des Besoins (exemple 2)</h2>
-    <table class="ss-tbl anim d1" style="font-size:.98vw; width:94%;">
+    <table class="ss-tbl anim d1" style="font-size:calc(.98vw * var(--ts)); width:94%;">
       <tr><th>Période</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
       <tr><td>PDP lunettes</td><td></td><td>100</td><td>100</td><td>100</td><td>200</td><td>100</td><td>200</td></tr>
       <tr class="alt"><td>En-cours et stocks lunettes</td><td>200</td><td>100</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -3323,8 +3441,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <span style="left:58%; animation-delay:4s;"></span><span style="left:70%; animation-delay:5s;"></span>
       <span style="left:82%; animation-delay:6s;"></span><span style="left:92%; animation-delay:7s;"></span>
     </div>
-    <h2 class="anim" style="font-size:4.5vw;">Chapitre 3</h2>
-    <h2 class="anim d2" style="font-size:4.5vw; font-weight:900;">Données techniques &amp; GPAO / ERP</h2>
+    <h2 class="anim" style="font-size:calc(4.5vw * var(--tsh));">Chapitre 3</h2>
+    <h2 class="anim d2" style="font-size:calc(4.5vw * var(--tsh)); font-weight:900;">Données techniques &amp; GPAO / ERP</h2>
     <div class="picto anim d3">💾</div>
   </section>
 
@@ -4156,8 +4274,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <span style="left:58%; animation-delay:4s;"></span><span style="left:70%; animation-delay:5s;"></span>
       <span style="left:82%; animation-delay:6s;"></span><span style="left:92%; animation-delay:7s;"></span>
     </div>
-    <h2 class="anim" style="font-size:4.5vw;">Chapitre 3</h2>
-    <h2 class="anim d2" style="font-size:4.5vw; font-weight:900;">Gestion des stocks</h2>
+    <h2 class="anim" style="font-size:calc(4.5vw * var(--tsh));">Chapitre 3</h2>
+    <h2 class="anim d2" style="font-size:calc(4.5vw * var(--tsh)); font-weight:900;">Gestion des stocks</h2>
     <div class="picto anim d3">📦</div>
   </section>
 
@@ -4629,7 +4747,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
           <h3>Formule</h3>
         </div>
         <ul>
-          <li><b style="color:#e74c3c; font-size:1.35vw;">Q<sub>i</sub> = R − q<sub>i</sub> + Délai de livraison × conso</b></li>
+          <li><b style="color:#e74c3c; font-size:calc(1.35vw * var(--ts));">Q<sub>i</sub> = R − q<sub>i</sub> + Délai de livraison × conso</b></li>
         </ul>
         <div class="big-ico">🧮</div>
       </div>
@@ -5062,8 +5180,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <span style="left:58%; animation-delay:4s;"></span><span style="left:70%; animation-delay:5s;"></span>
       <span style="left:82%; animation-delay:6s;"></span><span style="left:92%; animation-delay:7s;"></span>
     </div>
-    <h2 class="anim" style="font-size:4.5vw;">Chapitre 4</h2>
-    <h2 class="anim d2" style="font-size:4.5vw; font-weight:900;">Prévisions</h2>
+    <h2 class="anim" style="font-size:calc(4.5vw * var(--tsh));">Chapitre 4</h2>
+    <h2 class="anim d2" style="font-size:calc(4.5vw * var(--tsh)); font-weight:900;">Prévisions</h2>
     <div class="picto anim d3">🔮</div>
   </section>
 
@@ -5186,11 +5304,11 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
     <div class="fx-imgs anim d1" style="height:56%;">
       <div style="display:flex; flex-direction:column; align-items:center; height:100%;">
         <img src="assets/assets_ss_image114a.png" alt="Évolution constante — prévision faite pour le mois suivant" style="max-width:100%; max-height:78%;">
-        <div style="font-size:1.25vw; font-weight:700; color:#f39c12; margin-top:1%;">Constante</div>
+        <div style="font-size:calc(1.25vw * var(--ts)); font-weight:700; color:#f39c12; margin-top:1%;">Constante</div>
       </div>
       <div style="display:flex; flex-direction:column; align-items:center; height:100%;">
         <img src="assets/assets_ss_image114b.png" alt="Évolution à tendance — prévision pour le mois suivant" style="max-width:100%; max-height:78%;">
-        <div style="font-size:1.25vw; font-weight:700; color:#f39c12; margin-top:1%;">Tendance</div>
+        <div style="font-size:calc(1.25vw * var(--ts)); font-weight:700; color:#f39c12; margin-top:1%;">Tendance</div>
       </div>
     </div>
   </section>
@@ -5201,11 +5319,11 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
     <div class="fx-imgs anim d1" style="height:56%;">
       <div style="display:flex; flex-direction:column; align-items:center; height:100%;">
         <img src="assets/assets_ss_image115a.png" alt="Évolution saisonnière — prévision faite pour le mois suivant" style="max-width:100%; max-height:78%;">
-        <div style="font-size:1.25vw; font-weight:700; color:#f39c12; margin-top:1%;">Saisonnière</div>
+        <div style="font-size:calc(1.25vw * var(--ts)); font-weight:700; color:#f39c12; margin-top:1%;">Saisonnière</div>
       </div>
       <div style="display:flex; flex-direction:column; align-items:center; height:100%;">
         <img src="assets/assets_ss_image115b.png" alt="Évolution à saut — le saut" style="max-width:100%; max-height:78%;">
-        <div style="font-size:1.25vw; font-weight:700; color:#f39c12; margin-top:1%;">Saut</div>
+        <div style="font-size:calc(1.25vw * var(--ts)); font-weight:700; color:#f39c12; margin-top:1%;">Saut</div>
       </div>
     </div>
     <p class="ss-note anim d3">🔀 Les phénomènes peuvent <b style="color:#f39c12;">se combiner</b></p>
@@ -5500,8 +5618,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <span style="left:58%; animation-delay:4s;"></span><span style="left:70%; animation-delay:5s;"></span>
       <span style="left:82%; animation-delay:6s;"></span><span style="left:92%; animation-delay:7s;"></span>
     </div>
-    <h2 class="anim" style="font-size:4.5vw;">Chapitre 5</h2>
-    <h2 class="anim d2" style="font-size:4.5vw; font-weight:900;">Kanban</h2>
+    <h2 class="anim" style="font-size:calc(4.5vw * var(--tsh));">Chapitre 5</h2>
+    <h2 class="anim d2" style="font-size:calc(4.5vw * var(--tsh)); font-weight:900;">Kanban</h2>
     <div class="picto anim d3">🏷️</div>
   </section>
 
@@ -5627,7 +5745,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <div class="def-item anim d3"><div class="d-ico">🧺</div><div class="d-txt"><b style="color:#f39c12;">C</b> — 50 pièces</div></div>
       <div class="def-item anim d4"><div class="d-ico">🛡️</div><div class="d-txt"><b style="color:#f39c12;">G</b> — 20 pièces</div></div>
     </div>
-    <div class="ss-fx anim d5" style="font-size:1.8vw;"><b>n = (500 × 0,5 + 20) / 50 = <span style="color:#f39c12;">6 Kanbans</span> (= 6 containers)</b></div>
+    <div class="ss-fx anim d5" style="font-size:calc(1.8vw * var(--ts));"><b>n = (500 × 0,5 + 20) / 50 = <span style="color:#f39c12;">6 Kanbans</span> (= 6 containers)</b></div>
   </section>
 
   <section class="slide slide171 t-push" data-i="170" data-t="Poussée">
@@ -5890,8 +6008,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <span style="left:58%; animation-delay:4s;"></span><span style="left:70%; animation-delay:5s;"></span>
       <span style="left:82%; animation-delay:6s;"></span><span style="left:92%; animation-delay:7s;"></span>
     </div>
-    <h2 class="anim" style="font-size:4.5vw;">Chapitre 6</h2>
-    <h2 class="anim d2" style="font-size:4.5vw; font-weight:900;">Juste à Temps</h2>
+    <h2 class="anim" style="font-size:calc(4.5vw * var(--tsh));">Chapitre 6</h2>
+    <h2 class="anim d2" style="font-size:calc(4.5vw * var(--tsh)); font-weight:900;">Juste à Temps</h2>
     <div class="picto anim d3">⏱️</div>
   </section>
 
@@ -6322,8 +6440,8 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
       <span style="left:58%; animation-delay:4s;"></span><span style="left:70%; animation-delay:5s;"></span>
       <span style="left:82%; animation-delay:6s;"></span><span style="left:92%; animation-delay:7s;"></span>
     </div>
-    <h2 class="anim" style="font-size:4.5vw;">Chapitre 7</h2>
-    <h2 class="anim d2" style="font-size:4.5vw; font-weight:900;">Logistique</h2>
+    <h2 class="anim" style="font-size:calc(4.5vw * var(--tsh));">Chapitre 7</h2>
+    <h2 class="anim d2" style="font-size:calc(4.5vw * var(--tsh)); font-weight:900;">Logistique</h2>
     <div class="picto anim d3">🚚</div>
   </section>
 
@@ -6486,7 +6604,7 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
   <section class="slide slide204 t-blur" data-i="203" data-t="Flou">
     <div class="ribbon anim"></div>
     <h2 class="anim">Logistique — définition</h2>
-    <p class="ss-note anim d1" style="font-size:1.6vw; font-style:italic;">«&nbsp;Gestion des flux de produits et d'informations depuis l'achat des matières et composants jusqu'à leur utilisation par le client, visant à satisfaire la demande finale sous contraintes de <b style="color:#f39c12; font-style:normal;">délai</b>, <b style="color:#f39c12; font-style:normal;">qualité</b> et <b style="color:#f39c12; font-style:normal;">coût</b>&nbsp;»</p>
+    <p class="ss-note anim d1" style="font-size:calc(1.6vw * var(--ts)); font-style:italic;">«&nbsp;Gestion des flux de produits et d'informations depuis l'achat des matières et composants jusqu'à leur utilisation par le client, visant à satisfaire la demande finale sous contraintes de <b style="color:#f39c12; font-style:normal;">délai</b>, <b style="color:#f39c12; font-style:normal;">qualité</b> et <b style="color:#f39c12; font-style:normal;">coût</b>&nbsp;»</p>
     <div class="def-grid">
       <div class="def-item anim d2"><div class="d-ico">🗂️</div><div class="d-txt"><b style="color:#f39c12;">Planification</b>, gestion des opérations, mesure de la performance du fournisseur au client</div></div>
       <div class="def-item anim d3"><div class="d-ico">🧭</div><div class="d-txt"><b style="color:#f39c12;">Achats, approvisionnements, production, distribution physique</b></div></div>
@@ -6978,11 +7096,16 @@ html,body { width:100%; height:100%; overflow:hidden; font-family:'Poppins',sans
 </div>
 <div class="dots" id="dots"></div>
 <div class="controls">
+  <div class="ts-ctrl" title="Taille du texte (Ctrl + / Ctrl −, ou + / −)">
+    <button class="ts-btn" id="btnTextMinus" title="Réduire le texte (Ctrl −)">A−</button>
+    <span class="ts-level" id="tsLevel">100 %</span>
+    <button class="ts-btn" id="btnTextPlus" title="Agrandir le texte (Ctrl +)">A+</button>
+  </div>
   <button class="ctrl-btn" id="btnPrev" title="Précédent (←)">‹</button>
   <button class="ctrl-btn" id="btnFullscreen" title="Plein écran (F)">⛶</button>
   <button class="ctrl-btn" id="btnNext" title="Suivant (→)">›</button>
 </div>
-<div class="hint">← → pour naviguer · G : aller à une slide · T : table des matières</div>
+<div class="hint">← → pour naviguer · Ctrl + / − : taille du texte · G : aller à une slide · T : table des matières</div>
 
 
 <script>
@@ -6991,6 +7114,71 @@ const total = slides.length;
 let current = 0;
 
 document.getElementById('tot').textContent = total;
+
+/* ---------- TAILLE DU TEXTE (zoom) ----------
+   Toutes les polices valent "calc(Nvw * var(--ts))". En zoom navigateur,
+   les unités vw gardent la même taille physique : on compense en suivant
+   le facteur de zoom (devicePixelRatio) et en l'appliquant à --ts.
+   Résultat : Ctrl + / Ctrl − agrandissent réellement le texte. */
+const TS_KEY = 'gp-text-scale';
+const TS_DEFAULT = 1;      /* 100 % : rendu d'origine ; A+ / zoom pour agrandir */
+const TS_MIN = 0.85;
+const TS_MAX = 2.4;
+const TS_STACK = 1.3;      /* au-delà, les blocs côte à côte s'empilent */
+
+function readStoredScale(){
+  try {
+    const v = parseFloat(localStorage.getItem(TS_KEY));
+    if (isFinite(v)) return v;
+  } catch(e) {}
+  return TS_DEFAULT;
+}
+let textScale = readStoredScale();
+
+function applyTextScale(v, save){
+  v = Math.round(Math.min(TS_MAX, Math.max(TS_MIN, v)) * 100) / 100;
+  textScale = v;
+  document.documentElement.style.setProperty('--ts', v);
+  document.body.classList.toggle('ts-scroll', v > 1.05);
+  document.body.classList.toggle('ts-stack', v >= TS_STACK);
+  const lvl = document.getElementById('tsLevel');
+  if(lvl) lvl.textContent = Math.round(v * 100) + ' %';
+  if(save !== false){
+    try { localStorage.setItem(TS_KEY, String(v)); } catch(e) {}
+  }
+}
+
+/* Suivi du zoom navigateur (Ctrl + / Ctrl −, Ctrl + molette).
+   Un zoom de page augmente le devicePixelRatio *et* réduit la largeur CSS
+   (la largeur physique, elle, ne bouge pas). On lit donc le couple
+   (devicePixelRatio, innerWidth) : s'il change dans ce sens, c'est un zoom
+   et on multiplie --ts par le rapport. Un simple redimensionnement de
+   fenêtre (DPR inchangé) ou un passage en plein écran ne change pas le texte. */
+let zoomSnap = { dpr: window.devicePixelRatio || 1, iw: window.innerWidth };
+let zoomCmp  = { dpr: zoomSnap.dpr, iw: zoomSnap.iw };
+
+/* On attend que la valeur soit stable pendant un tour (~250 ms) avant de
+   conclure : lors d'un zoom, le redimensionnement est signalé juste avant
+   la mise à jour du devicePixelRatio. */
+setInterval(function(){
+  const dpr = window.devicePixelRatio || 1;
+  const iw = window.innerWidth;
+  if(dpr !== zoomCmp.dpr || iw !== zoomCmp.iw){
+    zoomCmp = { dpr: dpr, iw: iw };
+    return;                       /* encore en mouvement : on attend */
+  }
+  if(dpr === zoomSnap.dpr && iw === zoomSnap.iw) return;
+  const dprRatio = dpr / zoomSnap.dpr;
+  const iwRatio = iw / zoomSnap.iw;
+  zoomSnap = { dpr: dpr, iw: iw };
+  /* dpr × largeur ≈ constante pour un vrai zoom (marge 15 %). */
+  const isZoom = Math.abs(dprRatio - 1) > 0.005
+              && Math.abs(iwRatio - 1) > 0.01
+              && Math.abs(dprRatio * iwRatio - 1) < 0.15;
+  if(isZoom) applyTextScale(textScale * dprRatio);
+}, 250);
+
+applyTextScale(textScale, false);
 
 /* Dots */
 const dotsEl = document.getElementById('dots');
@@ -7034,11 +7222,31 @@ function resetSteps(s){
   });
 }
 
-function next(){
+/* Un slide agrandi peut dépasser la hauteur de l'écran : au clavier, on le
+   fait d'abord défiler, puis on passe à la slide suivante. La souris (molette)
+   et la barre de défilement fonctionnent nativement. */
+function slideNeedsScroll(s){
+  return document.body.classList.contains('ts-scroll')
+      && s && s.scrollHeight - s.clientHeight > 8;
+}
+
+function next(scrollFirst){
   if(revealNext()) return;
+  if(scrollFirst){
+    const s = slides[current];
+    if(slideNeedsScroll(s) && s.scrollTop + s.clientHeight < s.scrollHeight - 8){
+      s.scrollBy({ top: Math.round(s.clientHeight * 0.8), behavior:'smooth' });
+      return;
+    }
+  }
   go(current+1);
 }
-function prevSlideNav(){
+function prevSlideNav(scrollFirst){
+  const s = slides[current];
+  if(scrollFirst && slideNeedsScroll(s) && s.scrollTop > 8){
+    s.scrollBy({ top: -Math.round(s.clientHeight * 0.8), behavior:'smooth' });
+    return;
+  }
   go(current-1);
 }
 
@@ -7061,6 +7269,7 @@ function go(n){
   resetQuiz(prev);
   setTimeout(()=>prev.classList.remove('prev-slide'), 850);
   target.classList.add('active');
+  target.scrollTop = 0;
   resetSteps(target);
   resetQuiz(target);
   current = n;
@@ -7077,15 +7286,26 @@ updateStepCue();
 document.getElementById('btnNext').onclick = next;
 document.getElementById('btnPrev').onclick = prevSlideNav;
 
+/* Boutons de taille du texte (le zoom navigateur natif est suivi aussi) */
+document.getElementById('btnTextPlus').onclick = function(){ applyTextScale(textScale * 1.12); };
+document.getElementById('btnTextMinus').onclick = function(){ applyTextScale(textScale / 1.12); };
+document.getElementById('tsLevel').ondblclick = function(){ applyTextScale(TS_DEFAULT); };
+
 document.addEventListener('keydown', e=>{
   /* Panneau TOC ouvert : Échap ferme, les autres touches ne naviguent pas */
   if(typeof tocPanel!=='undefined' && tocPanel.classList.contains('open')){
     if(e.key==='Escape'){ e.preventDefault(); closeToc(); }
     return;
   }
-  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') next();
-  if(e.key==='ArrowLeft'||e.key==='PageUp') prevSlideNav();
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') next(true);
+  if(e.key==='ArrowLeft'||e.key==='PageUp') prevSlideNav(true);
   if(e.key==='f'||e.key==='F') toggleFullscreen();
+  /* + / − (sans modificateur) : taille du texte. Ctrl + / − est géré
+     nativement par le navigateur, puis suivi par le DPR. */
+  if(!e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement!==jumpInput){
+    if(e.key==='+' || e.key==='Add'){ e.preventDefault(); applyTextScale(textScale * 1.12); }
+    if(e.key==='-' || e.key==='Subtract'){ e.preventDefault(); applyTextScale(textScale / 1.12); }
+  }
   /* G : placer le curseur dans la zone jump (puis Entrée pour aller à la slide) */
   if((e.key==='g'||e.key==='G') && document.activeElement!==jumpInput){
     e.preventDefault(); jumpInput.focus(); jumpInput.select();

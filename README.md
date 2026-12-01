@@ -93,6 +93,8 @@ CC BY et CC BY-SA **obligent à créditer les auteurs**. Ne pas supprimer
 | Action | Commande |
 |---|---|
 | Slide suivante / précédente | `→` `Espace` `PgDn` / `←` `PgUp`, clic, swipe |
+| Taille du texte | `Ctrl` `+` / `Ctrl` `−` (zoom navigateur), `+` / `−`, ou boutons `A−` / `A+` (pas de 12 %) |
+| Revenir au texte par défaut | double-clic sur le pourcentage (`100 %`) |
 | Plein écran | `F` ou bouton `⛶` |
 | Aller à une slide | `G` puis le numéro et `Entrée` (ou champ en bas à gauche) |
 | Table des matières | `T` ou bouton `☰` — 8 entrées, clic = saut au chapitre (`Échap` ferme) |
@@ -100,6 +102,16 @@ CC BY et CC BY-SA **obligent à créditer les auteurs**. Ne pas supprimer
 
 Le compteur et les points de progression sont générés automatiquement à partir
 des `<section class="slide">` : ajouter une slide met tout à jour.
+
+Au-delà de **130 %**, les blocs côte à côte (deux cartes, deux colonnes de
+définitions, cartes de quiz) s'empilent pour donner plus de largeur au texte ;
+la slide devient défilable si le contenu dépasse la hauteur de l'écran
+(molette, ou flèches / `PgDn` pour faire défiler avant de passer à la suivante).
+Une carte de quiz retournée s'étire pour afficher toutes ses réponses, jamais
+coupées.
+
+Le grossissement suit le zoom du navigateur (`Ctrl` `+` / `Ctrl` `−`) et se
+mémorise d'une session à l'autre.
 
 ## 🎯 Quiz interactifs
 
